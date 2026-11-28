@@ -84,13 +84,19 @@ export function Menu({ data, lang }: { data: MenuData; lang: Lang }) {
   const lastPlate = useRef<HTMLButtonElement | null>(null);
   const sheetOpen = !wide && base !== null;
 
+  /** What's chosen when a plate opens: milk and the medium size, when they can be bought (one tap to add). */
+  function preselect(b: MenuBase) {
+    const milk = coatings.find((c) => c.visual === "milk");
+    const medium = data.sizes.find((z) => z.tier === 2 && basePrice(b, z.id));
+    const ok = Boolean(milk && medium && coatPrice(milk, medium.id) !== undefined && !isOut(b, milk, medium.id));
+    setCoatId(ok ? milk!.id : null);
+    setSizeId(ok ? medium!.id : null);
+    setQty(1);
+  }
+
   function open(b: MenuBase, from: HTMLButtonElement) {
     lastPlate.current = from;
-    if (b.id !== openId) {
-      setCoatId(null);
-      setSizeId(null);
-      setQty(1);
-    }
+    if (b.id !== openId) preselect(b);
     setOpenId(b.id);
     track("view_item", { items: [{ id: b.id, name: b.name_en, price: fromPrice(b) ?? 0, qty: 1 }] });
     if (wide) panelRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
@@ -168,10 +174,7 @@ export function Menu({ data, lang }: { data: MenuData; lang: Lang }) {
     if (flashTimer.current) clearTimeout(flashTimer.current);
     flashTimer.current = setTimeout(() => setFlash(null), 2600);
     if (wide) {
-      cart.toast(`${t.added}: ${loc(base, "name", lang)} · ${loc(coat, "label", lang)} · ${sizeLabel(base, size, lang)} × ${number(qty, lang)}`);
-      setCoatId(null);
-      setSizeId(null);
-      setQty(1);
+      preselect(base);
     } else {
       close();
     }

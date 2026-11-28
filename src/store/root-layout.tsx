@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { StoreShell } from "./components/shell";
 import type { Lang } from "./i18n";
 import { SITE_META, SITE_URL } from "./meta";
+import { PHONE_LANGUAGE_SCRIPT } from "./phone-language";
 
 export const storeViewport: Viewport = { themeColor: "#f2d0e3", viewportFit: "cover" };
 
@@ -19,6 +20,7 @@ export function StoreRootLayout({ lang, children }: { lang: Lang; children: Reac
   return (
     <html lang={lang} dir={lang === "ar" ? "rtl" : "ltr"} className="antialiased">
       <body className="min-h-screen">
+        {lang === "en" && <script dangerouslySetInnerHTML={{ __html: PHONE_LANGUAGE_SCRIPT }} />}
         <StoreShell lang={lang}>{children}</StoreShell>
       </body>
     </html>

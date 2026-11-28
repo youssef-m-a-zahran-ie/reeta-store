@@ -165,13 +165,14 @@ body [dir="rtl"] {
   .hero-intro .mark-inner { animation: ring-in 1s cubic-bezier(.22,1,.36,1) both; }
   .hero-intro .mark-arcA { animation: arc-a 1.3s cubic-bezier(.22,1,.36,1) 0.15s both; }
   .hero-intro .mark-arcB { animation: arc-b 1.3s cubic-bezier(.22,1,.36,1) 0.15s both; }
-  .hero-intro .rise { animation: rise 0.8s cubic-bezier(.22,1,.36,1) both; animation-delay: var(--d, 0.8s); }
+  .hero-intro .rise { animation: hero-rise 0.45s cubic-bezier(.22,1,.36,1) both; animation-delay: var(--d, 0.25s); }
   .hero-intro .ring-grow { animation: ring-grow 1.5s cubic-bezier(.22,1,.36,1) both; }
 }
 @keyframes ring-in { from { transform: scale(0.82) rotate(-20deg); } }
 @keyframes arc-a { from { transform: rotate(-150deg) scale(1.08); } }
 @keyframes arc-b { from { transform: rotate(150deg) scale(1.08); } }
 @keyframes rise { from { transform: translateY(16px); opacity: 0.25; } }
+@keyframes hero-rise { from { transform: translateY(10px); opacity: 0.7; } }
 @keyframes ring-grow { from { transform: translate(-50%, -50%) scale(0.7); } }
 
 /* A round landing on its pouch band */

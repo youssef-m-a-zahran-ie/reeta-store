@@ -18,7 +18,7 @@ export async function CheckoutView({ lang }: { lang: Lang }) {
             {t.checkout.back}
           </Link>
         </div>
-        <CheckoutForm lang={lang} paused={settings.orders_paused} />
+        <CheckoutForm lang={lang} paused={settings.orders_paused} whatsapp={settings.whatsapp_number} />
       </div>
     </main>
   );

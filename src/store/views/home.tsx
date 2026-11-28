@@ -195,21 +195,21 @@ export async function HomeView({ lang }: { lang: Lang }) {
               </div>
               <div className="flex font-wordmark text-[50px] leading-none font-semibold tracking-[0.07em] md:text-[72px]" dir="ltr" aria-hidden="true">
                 {"REETA".split("").map((ch, i) => (
-                  <span key={i} className="rise inline-block" style={{ "--d": `${0.55 + i * 0.06}s` } as React.CSSProperties}>
+                  <span key={i} className="rise inline-block" style={{ "--d": `${0.15 + i * 0.03}s` } as React.CSSProperties}>
                     {ch}
                   </span>
                 ))}
               </div>
             </div>
-            <h1 className="rise text-[30px] leading-[1.1] font-semibold md:text-[40px]" style={{ "--d": "0.85s" } as React.CSSProperties}>
+            <h1 className="rise text-[30px] leading-[1.1] font-semibold md:text-[40px]" style={{ "--d": "0.2s" } as React.CSSProperties}>
               {txt(hero, "title", lang) || t.brandLine}
             </h1>
             {txt(hero, "subtitle", lang) && (
-              <p className="rise max-w-[36ch] text-[16px] text-cocoa md:text-lg" style={{ "--d": "0.95s" } as React.CSSProperties}>
+              <p className="rise max-w-[36ch] text-[16px] text-cocoa md:text-lg" style={{ "--d": "0.25s" } as React.CSSProperties}>
                 {txt(hero, "subtitle", lang)}
               </p>
             )}
-            <div className="rise mt-1 flex flex-wrap justify-center gap-3" style={{ "--d": "1.05s" } as React.CSSProperties}>
+            <div className="rise mt-1 flex flex-wrap justify-center gap-3" style={{ "--d": "0.3s" } as React.CSSProperties}>
               <Link href="#menu" className="lift rounded-full bg-plum px-6 py-3 text-[17px] font-medium text-blush hover:bg-plum-hover">
                 {txt(hero, "primary", lang) || t.nav.shop}
               </Link>

@@ -10,6 +10,7 @@ import { dict, href, loc, money, number, type Lang } from "../i18n";
 import { readUtm } from "../utm";
 import { getQuote, placeOrder, trackCheckout, type CartRef, type Quote } from "../checkout-actions";
 import { LocationPicker, type LatLng } from "./location-picker";
+import { waLink } from "./whatsapp";
 
 const toLatin = (s: string) => s.replace(/[٠-٩]/g, (d) => String("٠١٢٣٤٥٦٧٨٩".indexOf(d)));
 function validPhone(p: string) {
@@ -19,7 +20,7 @@ function validPhone(p: string) {
 
 type Field = "name" | "phone" | "location" | "address";
 
-export function CheckoutForm({ lang, paused }: { lang: Lang; paused: boolean }) {
+export function CheckoutForm({ lang, paused, whatsapp }: { lang: Lang; paused: boolean; whatsapp: string | null }) {
   const t = dict[lang];
   const c = t.checkout;
   const router = useRouter();
@@ -473,12 +474,23 @@ export function CheckoutForm({ lang, paused }: { lang: Lang; paused: boolean }) 
           </p>
         )}
 
-        <div className="sticky bottom-[calc(12px+env(safe-area-inset-bottom,0px))] z-20 lg:static">
+        {pin && quote?.out_of_range && whatsapp && (
+          <a
+            href={waLink(whatsapp, c.waOutside(items.map((i) => `${i.qty} × ${loc(i, "name", lang)} ${loc(i, "label", lang)}`).join(lang === "ar" ? "، " : ", ")))}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="rounded-full bg-sage px-6 py-3.5 text-center text-lg font-medium text-white hover:brightness-95"
+          >
+            {c.waOrder}
+          </a>
+        )}
+
+        <div>
           <button
             type="button"
             onClick={submit}
             disabled={placing || isPaused || unavailable.size > 0}
-            className="w-full rounded-full bg-plum px-6 py-4 text-xl font-medium text-blush shadow-[0_14px_28px_-12px_rgb(58_36_32/.6)] transition-colors hover:bg-plum-hover disabled:cursor-not-allowed disabled:bg-plum/40 lg:shadow-none"
+            className="w-full rounded-full bg-plum px-6 py-4 text-xl font-medium text-blush transition-colors hover:bg-plum-hover disabled:cursor-not-allowed disabled:bg-plum/40"
           >
             {placing ? c.placing : quote ? `${c.place} · ${money(quote.total, lang)}` : c.place}
           </button>

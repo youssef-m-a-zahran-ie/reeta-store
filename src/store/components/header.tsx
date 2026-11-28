@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { useCart } from "../cart";
 import { dict, href, switchLangPath, type Lang } from "../i18n";
+import { LANG_CHOICE } from "../phone-language";
 
 const R = 23;
 const C = 2 * Math.PI * R;
@@ -57,6 +58,12 @@ export function Header({ lang, freeOver }: { lang: Lang; freeOver: number | null
           href={switchLangPath(lang, pathname)}
           hrefLang={lang === "en" ? "ar" : "en"}
           aria-label={t.langSwitchLabel}
+          onClick={() => {
+            // The shopper's own choice beats the phone's language from now on.
+            try {
+              window.localStorage.setItem(LANG_CHOICE, lang === "en" ? "ar" : "en");
+            } catch {}
+          }}
           title={t.langSwitchLabel}
           className="ms-auto grid h-9 shrink-0 place-items-center rounded-full border border-plum/20 px-2.5 text-sm font-medium text-plum transition-colors hover:bg-blush md:ms-0 md:h-10 md:px-4 md:text-base"
         >

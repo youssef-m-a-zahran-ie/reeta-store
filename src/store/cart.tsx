@@ -156,6 +156,7 @@ export function CartProvider({
   const [toastMsg, setToastMsg] = useState<string | null>(null);
   const [bump, setBump] = useState(0);
   const cartButton = useRef<HTMLButtonElement | null>(null);
+  const isOpen = useRef(false);
   const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const toast = useCallback((msg: string) => {
@@ -174,6 +175,9 @@ export function CartProvider({
         : [...cur, { ...item, qty }];
       save(next);
       setBump((b) => b + 1);
+      // Show the cart (with its Checkout button) straight away. Not logged as "opened the cart": the shopper didn't tap it.
+      isOpen.current = true;
+      setOpen(true);
       track("add_to_cart", { items: [{ id: item.id, name: item.name_en, price: item.price, qty, variant: item.label_en }] });
       const after = next.reduce((s, i) => s + i.qty * i.price, 0);
       if (freeOver !== null && before < freeOver && after >= freeOver) setTimeout(() => toast(freeMessage), 1200);
@@ -193,7 +197,6 @@ export function CartProvider({
   }, []);
 
   // Opening the cart is a step worth seeing on the Live view.
-  const isOpen = useRef(false);
   const openCart = useCallback((v: boolean) => {
     if (v && !isOpen.current) logEvent("cart_open");
     isOpen.current = v;

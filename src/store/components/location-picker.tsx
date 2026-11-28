@@ -54,7 +54,8 @@ export function LocationPicker({
       const j = (await r.json()) as { address?: Record<string, string>; display_name?: string };
       const a = j.address ?? {};
       const sep = lang === "ar" ? "، " : ", ";
-      const parts = [a.road, a.neighbourhood ?? a.suburb ?? a.quarter, a.city_district ?? a.city ?? a.town ?? a.state].filter(Boolean);
+      // Neighbourhood and district both, without repeats: "Street 9, Maadi as Sarayat, Maadi, Cairo".
+      const parts = [...new Set([a.road, a.neighbourhood, a.suburb ?? a.quarter, a.city_district, a.city ?? a.town ?? a.state].filter(Boolean))];
       const text = parts.length ? parts.join(sep) : (j.display_name ?? "");
       area = [a.neighbourhood ?? a.suburb ?? a.quarter, a.city_district ?? a.city ?? a.town ?? a.state].filter(Boolean).join(sep);
       if (text) cb.current.onAddress?.(text);

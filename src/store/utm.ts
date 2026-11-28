@@ -1,5 +1,7 @@
 "use client";
 
+import { landingReferrer } from "./phone-language";
+
 const KEY = "reeta-utm-v1";
 const FIELDS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"] as const;
 
@@ -15,7 +17,8 @@ export function captureUtm() {
     if (!found.utm_source && url.searchParams.get("fbclid")) found.utm_source = "meta";
     if (!found.utm_source && url.searchParams.get("ttclid")) found.utm_source = "tiktok";
     if (!found.utm_source && url.searchParams.get("gclid")) found.utm_source = "google";
-    const ref = document.referrer && !document.referrer.startsWith(window.location.origin) ? document.referrer.slice(0, 300) : "";
+    const from = landingReferrer();
+    const ref = from && !from.startsWith(window.location.origin) ? from.slice(0, 300) : "";
     if (Object.keys(found).length || ref) {
       const prev = readUtm();
       const next = Object.keys(found).length ? { ...found, referrer: ref || prev.referrer } : { ...prev, referrer: prev.referrer || ref };

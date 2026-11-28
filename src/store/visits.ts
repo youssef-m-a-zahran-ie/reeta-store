@@ -4,6 +4,8 @@
 // A visit counts once a person interacts with the page, and ends after 30 minutes without activity. Add ?notrack=1 to any store link once, on a device, to leave it out for good
 // (signing in to the admin does this automatically). Nothing is sent while the site runs on a developer's computer.
 
+import { landingReferrer } from "./phone-language";
+
 const VID = "reeta-vid";
 const SID = "reeta-sid";
 const OFF = "reeta-notrack";
@@ -16,8 +18,9 @@ const uuid = () => (crypto.randomUUID ? crypto.randomUUID() : "10000000-1000-400
 
 function externalHost() {
   try {
-    if (!document.referrer) return undefined;
-    const h = new URL(document.referrer).hostname.replace(/^www\./, "");
+    const from = landingReferrer();
+    if (!from) return undefined;
+    const h = new URL(from).hostname.replace(/^www\./, "");
     return h && h !== window.location.hostname ? h : undefined;
   } catch {
     return undefined;
