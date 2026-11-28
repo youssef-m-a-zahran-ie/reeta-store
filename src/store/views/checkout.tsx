@@ -130,6 +130,9 @@ export async function OrderView({ lang, id }: { lang: Lang; id: string }) {
             </div>
           </dl>
           <p className="text-sm text-cocoa/75">
+            {t.checkout.pay}: {o.payment_method === "instapay" ? t.checkout.instapay : t.checkout.cod}
+          </p>
+          <p className="text-sm text-cocoa/75">
             {t.order.deliverTo}: {address}
           </p>
         </section>

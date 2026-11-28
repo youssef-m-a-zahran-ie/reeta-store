@@ -181,7 +181,7 @@ export function CheckoutForm({ lang, paused }: { lang: Lang; paused: boolean }) 
   const h2 = "text-2xl font-semibold";
 
   return (
-    <div className="grid items-start gap-6 lg:grid-cols-[1.35fr_1fr] lg:gap-8">
+    <div data-checkout className="grid items-start gap-6 lg:grid-cols-[1.35fr_1fr] lg:gap-8">
       <div className="grid gap-5">
         <section className={section} aria-labelledby="co-you">
           <h2 id="co-you" className={h2}>
