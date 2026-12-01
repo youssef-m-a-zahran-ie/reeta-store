@@ -14,7 +14,8 @@ const NUTS: NutDef[] = [
   { k: "cashew", s: 112, d: [0.13, 0.34], m: [0.11, 0.1], z: 1, r: -12 },
   { k: "almond", s: 92, d: [0.84, 0.28], m: [0.89, 0.1], z: 0.85, r: 10 },
   { k: "hazelnut", s: 96, d: [0.2, 0.68], m: [0.08, 0.3], z: 0.7, r: 6 },
-  { k: "macadamia", s: 100, d: [0.86, 0.64], m: [0.92, 0.32], z: 1.1, r: 0 },
+  { k: "pecan", s: 100, d: [0.86, 0.64], m: [0.92, 0.32], z: 1.1, r: 0 },
+  { k: "peanut", s: 84, d: [0.66, 0.1], m: [0.14, 0.93], z: 0.9, r: -16 },
   { k: "almond", s: 48, d: [0.29, 0.14], m: [0.3, 0.03], z: 0.45, r: -30 },
   { k: "hazelnut", s: 44, d: [0.73, 0.86], m: [0.7, 0.04], z: 0.5, r: 18 },
 ];
@@ -24,6 +25,8 @@ const HERO_PHOTOS: Partial<Record<NutKind, string[]>> = {
   hazelnut: ["/menu/hero-hazelnut-1.webp", "/menu/hero-hazelnut-2.webp"],
   almond: ["/menu/hero-almond-1.webp", "/menu/hero-almond-2.webp"],
   cashew: ["/menu/hero-cashew-1.webp", "/menu/hero-cashew-2.webp"],
+  pecan: ["/menu/hero-pecan-1.webp", "/menu/hero-pecan-2.webp"],
+  peanut: ["/menu/hero-peanut-1.webp", "/menu/hero-peanut-2.webp"],
   macadamia: ["/menu/hero-macadamia-1.webp", "/menu/hero-macadamia-2.webp"],
 };
 const photoFor = (i: number) => {

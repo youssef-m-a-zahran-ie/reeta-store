@@ -7,11 +7,11 @@ export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://reeta-eg.co
 export const SITE_META: Record<Lang, { title: string; description: string }> = {
   en: {
     title: "Reeta · Nuts, coated in love",
-    description: "Cashews, almonds, hazelnuts and macadamia coated in chocolate and pistachio sauces. Order online, delivered across Cairo and Giza.",
+    description: "Almonds, cashews, hazelnuts, pecans and peanuts coated in chocolate, caramel and lotus. Order online, delivered across Cairo and Giza.",
   },
   ar: {
     title: "ريتا · مكسرات متغطية بالحب",
-    description: "كاجو ولوز وبندق ومكاداميا بصوصات الشوكولاتة والبستاشيو. اطلب أونلاين والتوصيل في القاهرة والجيزة.",
+    description: "لوز وكاجو وبندق وبيكان وسوداني بالشوكولاتة والكراميل واللوتس. اطلب أونلاين والتوصيل في القاهرة والجيزة.",
   },
 };
 

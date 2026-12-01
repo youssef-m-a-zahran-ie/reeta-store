@@ -199,7 +199,7 @@ export function Menu({ data, lang }: { data: MenuData; lang: Lang }) {
     <>
       <div className="grid items-start gap-6 md:grid-cols-[minmax(0,1fr)_minmax(340px,400px)] lg:gap-10">
         {/* ---------- The plates ---------- */}
-        <div className="reveal-group grid grid-cols-2 gap-3 sm:gap-4">
+        <div className="plate-grid reveal-group grid grid-cols-2 gap-3 sm:gap-4">
           {bases.map((b) => {
             const img = plateImage(b, null);
             const from = fromPrice(b);

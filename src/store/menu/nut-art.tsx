@@ -2,7 +2,7 @@
  * Flat, cartoon-style nuts for the hero and empty states. One per nut we sell;
  * the key matches custom_bases.visual. Drawn on a 100 × 100 box with a cocoa outline.
  */
-export const NUT_KINDS = ["cashew", "almond", "hazelnut", "macadamia"] as const;
+export const NUT_KINDS = ["cashew", "almond", "hazelnut", "pecan", "peanut", "macadamia"] as const;
 export type NutKind = (typeof NUT_KINDS)[number];
 export const isNutKind = (v: string | null | undefined): v is NutKind => !!v && (NUT_KINDS as readonly string[]).includes(v);
 
@@ -52,6 +52,21 @@ const ART: Record<NutKind, React.ReactNode> = {
       <path d="M36 26c-7 6-12 14-13 24" fill="none" stroke="#e2a874" strokeWidth="4" strokeLinecap="round" opacity=".85" />
       <path d="M44 22c-3 12-3 26-1 40M58 22c3 12 4 26 2 40" fill="none" stroke="#8f5527" strokeWidth="1.8" strokeLinecap="round" opacity=".5" />
       <path d="M72 40c4 7 5 15 4 22" fill="none" stroke="#97592b" strokeWidth="5" strokeLinecap="round" />
+    </g>
+  ),
+  pecan: (
+    <g transform="rotate(-18 50 50)">
+      <path d="M50 10c17 0 28 13 28 40S67 90 50 90 22 77 22 50 33 10 50 10Z" fill="#8f4f2a" {...common} />
+      <path d="M50 14v72" stroke={LINE} strokeWidth="2.4" strokeLinecap="round" opacity=".75" />
+      <path d="M36 24c5 6 0 12 5 18s0 12 5 18-1 12 2 18M64 24c-5 6 0 12-5 18s0 12-5 18 1 12-2 18" fill="none" stroke="#6b3518" strokeWidth="2" strokeLinecap="round" opacity=".7" />
+      <path d="M30 34c-3 7-4 15-3 23" fill="none" stroke="#c07a4b" strokeWidth="4" strokeLinecap="round" opacity=".85" />
+    </g>
+  ),
+  peanut: (
+    <g transform="rotate(12 50 50)">
+      <path d="M50 8c14 0 22 10 21 22-1 9-6 13-6 20s6 11 6 21c0 13-9 21-21 21S29 84 29 71c0-10 6-14 6-21s-5-11-6-20C28 18 36 8 50 8Z" fill="#e2b77a" {...common} />
+      <path d="M40 22c-3 4-4 9-3 14M42 62c-3 4-4 9-3 13" fill="none" stroke="#fff3dc" strokeWidth="4" strokeLinecap="round" opacity=".85" />
+      <path d="M50 14v72" stroke="#c08f52" strokeWidth="1.8" strokeLinecap="round" opacity=".6" />
     </g>
   ),
   macadamia: (
