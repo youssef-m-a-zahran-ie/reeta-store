@@ -84,9 +84,9 @@ export function Menu({ data, lang }: { data: MenuData; lang: Lang }) {
   const lastPlate = useRef<HTMLButtonElement | null>(null);
   const sheetOpen = !wide && base !== null;
 
-  /** What's chosen when a plate opens: milk and the medium size, when they can be bought (one tap to add). */
+  /** What's chosen when a plate opens: Original (plain) and the medium size, when they can be bought (one tap to add). */
   function preselect(b: MenuBase) {
-    const milk = coatings.find((c) => c.visual === "milk");
+    const milk = coatings.find((c) => c.visual === "original") ?? coatings.find((c) => c.visual === "milk");
     const medium = data.sizes.find((z) => z.tier === 2 && basePrice(b, z.id));
     const ok = Boolean(milk && medium && coatPrice(milk, medium.id) !== undefined && !isOut(b, milk, medium.id));
     setCoatId(ok ? milk!.id : null);
@@ -307,7 +307,11 @@ export function Menu({ data, lang }: { data: MenuData; lang: Lang }) {
                             if (size && coatPrice(c, size.id) === undefined) setSizeId(null);
                           }}
                         >
-                          <span className="choice-dot" style={{ background: c.color }} aria-hidden="true" />
+                          <span
+                            className="choice-dot"
+                            style={c.visual === "original" ? { background: "transparent", boxShadow: "inset 0 0 0 1.5px currentColor" } : { background: c.color }}
+                            aria-hidden="true"
+                          />
                           <span className="truncate">{loc(c, "label", lang)}</span>
                         </button>
                       );

@@ -52,7 +52,7 @@ export function cutoutFor(
   coat: MenuCoating | null,
   photoSrc: string | null,
 ): string | null {
-  const key = `${base.visual}-${coat ? coat.visual : "plain"}`;
+  const key = `${base.visual}-${coat && coat.visual !== "original" ? coat.visual : "plain"}`;
   const c = CUTOUTS[key];
   if (!c) return null;
   if (c.from && !(photoSrc ?? "").includes(c.from)) return null;
