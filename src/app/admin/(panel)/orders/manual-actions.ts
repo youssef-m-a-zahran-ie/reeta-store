@@ -115,7 +115,7 @@ export async function createManualOrder(
     revalidatePath("/admin/orders");
     revalidatePath("/admin/customers");
     revalidatePath("/admin");
-    revalidatePath("/admin/inventory");
+    revalidatePath("/admin/products");
     return { ok: true, id: res.id, number: res.number };
   } catch (e) {
     if (e instanceof NotAdminError) return { ok: false, message: e.message };

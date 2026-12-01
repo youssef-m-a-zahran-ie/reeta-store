@@ -209,7 +209,8 @@ const en = {
   menu: {
     eyebrow: "Coated by hand",
     title: "Choose your nut",
-    sub: "Then a sauce and a size.",
+    sub: "Then a flavor and how many pouches.",
+    choose: (what: string) => `Choose ${what.toLowerCase()}`,
     from: (p: string) => `from ${p}`,
     sauce: "Sauce",
     size: "Size",
@@ -417,7 +418,8 @@ const ar: Dict = {
   menu: {
     eyebrow: "متغطية بالإيد",
     title: "اختار المكسرات",
-    sub: "وبعدين الصوص والحجم.",
+    sub: "وبعدين الطعم وعدد الأكياس.",
+    choose: (what: string) => `اختار ${what}`,
     from: (p: string) => `يبدأ من ${p}`,
     sauce: "الصوص",
     size: "الحجم",

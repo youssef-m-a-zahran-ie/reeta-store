@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { requireAdmin } from "@/lib/admin/guard";
-import { PageHeader, Section, StatusChip, Swatch } from "@/components/admin/ui";
-import { egp, stockLabel } from "@/lib/format";
+import { PageHeader, Section } from "@/components/admin/ui";
+import { egp } from "@/lib/format";
 import { change, resolvePeriod } from "@/lib/admin/period";
 import { loadReport } from "@/lib/admin/report";
 import { DailySalesChart } from "@/components/admin/charts";
@@ -25,13 +25,9 @@ export default async function OverviewPage({ searchParams }: PageProps<"/admin">
   const period = resolvePeriod(await searchParams, "7d");
   const { supabase } = await requireAdmin();
   const report = await loadReport(supabase, period.from, period.to);
-  const [{ data: nuts }, { data: sauces }, { data: sizes }, { data: nutPrices }, { data: saucePrices }, { data: settings }, { data: openOrders }, { data: abandoned }] = await Promise.all([
-    supabase.from("custom_bases").select("base_id, image_path, is_active, stock_grams, low_stock_threshold, track_stock, bases(name_en)").order("sort"),
-    supabase.from("custom_coatings").select("coating_id, is_active, stock_grams, low_stock_threshold, track_stock, coatings(name_en, color)").order("sort"),
-    supabase.from("custom_sizes").select("id, is_active"),
-    supabase.from("custom_base_prices").select("base_id, size_id, price, grams"),
-    supabase.from("custom_coating_prices").select("coating_id, size_id, price"),
-    supabase.from("settings").select("store_lat, fee_per_km, instapay_handle, custom_enabled").eq("id", 1).maybeSingle(),
+  const [{ data: products }, { data: settings }, { data: openOrders }, { data: abandoned }] = await Promise.all([
+    supabase.from("products").select("id, status, product_images(id), variants(price, is_active, option_value_id)").neq("status", "archived"),
+    supabase.from("settings").select("store_lat, fee_per_km, instapay_handle").eq("id", 1).maybeSingle(),
     supabase
       .from("orders")
       .select("id, number, customer_name, total, status, payment_method, payment_status, created_at")
@@ -50,77 +46,31 @@ export default async function OverviewPage({ searchParams }: PageProps<"/admin">
   const newOrders = (openOrders ?? []).filter((o) => o.status === "new");
   const awaitingTransfer = (openOrders ?? []).filter((o) => o.payment_method === "instapay" && o.payment_status === "unpaid");
 
-  // Raw ingredients: nuts and sauces, tracked in grams.
-  const ingredients = [
-    ...(nuts ?? []).map((n) => ({
-      key: `b-${n.base_id}`,
-      name: n.bases?.name_en ?? "",
-      color: null as string | null,
-      ...n,
-    })),
-    ...(sauces ?? []).map((c) => ({
-      key: `c-${c.coating_id}`,
-      name: c.coatings?.name_en ?? "",
-      color: c.coatings?.color ?? null,
-      ...c,
-    })),
-  ]
-    .filter((i) => i.is_active)
-    .map((i) => ({
-      ...i,
-      level: (!i.track_stock ? "ok" : i.stock_grams <= 0 ? "out" : i.stock_grams <= i.low_stock_threshold ? "low" : "ok") as "out" | "low" | "ok",
-    }));
-  const lowStock = ingredients.filter((i) => i.level !== "ok");
-
-  const liveNuts = (nuts ?? []).filter((n) => n.is_active);
-  const liveSauces = (sauces ?? []).filter((c) => c.is_active);
-  const liveSizes = (sizes ?? []).filter((z) => z.is_active);
-  const missingPrices =
-    liveNuts.reduce(
-      (n, b) =>
-        n +
-        liveSizes.filter((z) => {
-          const r = (nutPrices ?? []).find((x) => x.base_id === b.base_id && x.size_id === z.id);
-          return !r || r.price === null || r.grams === null;
-        }).length,
-      0,
-    ) +
-    liveSauces.reduce(
-      (n, c) =>
-        n +
-        liveSizes.filter((z) => {
-          const r = (saucePrices ?? []).find((x) => x.coating_id === c.coating_id && x.size_id === z.id);
-          return !r || r.price === null;
-        }).length,
-      0,
-    );
-  const noPhoto = liveNuts.filter((n) => !n.image_path).length;
-  const unstocked = ingredients.filter((i) => i.track_stock && i.stock_grams <= 0).length;
+  const all = products ?? [];
+  const live = all.filter((p) => p.status === "active");
+  const drafts = all.filter((p) => p.status === "draft");
+  const onVariants = all.flatMap((p) => (p.variants ?? []).filter((v) => v.option_value_id === null && v.is_active));
+  const missingPrices = onVariants.filter((v) => v.price === null).length;
+  const noPhoto = all.filter((p) => !(p.product_images ?? []).length).length;
 
   const launch = [
     {
-      done: missingPrices === 0 && liveNuts.length > 0,
-      title: "Fill in the menu prices",
-      detail: missingPrices ? `${missingPrices} price or weight boxes are empty.` : "All menu prices and weights are set.",
-      href: "/admin/menu",
+      done: all.length > 0 && missingPrices === 0,
+      title: "Set every price",
+      detail: missingPrices ? `${missingPrices} variants that are on have no price.` : "Every variant that's on has a price.",
+      href: "/admin/products",
     },
     {
-      done: liveNuts.length > 0 && noPhoto === 0,
-      title: "Upload the plate photos",
-      detail: noPhoto ? `${noPhoto} nuts have no plain plate photo yet.` : "Every nut has its plate photo.",
-      href: "/admin/menu/photos",
+      done: all.length > 0 && noPhoto === 0,
+      title: "Add product photos",
+      detail: noPhoto ? `${noPhoto} products have no photo yet.` : "Every product has a photo.",
+      href: "/admin/products",
     },
     {
-      done: ingredients.length > 0 && unstocked === 0,
-      title: "Add your nut and sauce stock",
-      detail: unstocked ? `${unstocked} nuts or sauces are at 0 g.` : "Everything on the menu has stock.",
-      href: "/admin/inventory",
-    },
-    {
-      done: Boolean(settings?.custom_enabled),
-      title: "Turn selling on",
-      detail: settings?.custom_enabled ? "The menu is open for orders." : "The menu switch is off.",
-      href: "/admin/menu",
+      done: live.length > 0,
+      title: "Make products active",
+      detail: live.length ? `${live.length} products are live on the store.` : "No product is live yet.",
+      href: "/admin/products",
     },
     {
       done: Boolean(settings?.store_lat && settings?.fee_per_km && settings?.instapay_handle),
@@ -185,16 +135,10 @@ export default async function OverviewPage({ searchParams }: PageProps<"/admin">
 
       <div className="mb-5 grid grid-cols-2 gap-3 md:grid-cols-4">
         {[
-          { label: "Nuts on the menu", value: liveNuts.length },
-          { label: "Sauces on the menu", value: liveSauces.length },
-          {
-            label: "Running low",
-            value: lowStock.filter((i) => i.level === "low").length,
-          },
-          {
-            label: "Out of stock",
-            value: lowStock.filter((i) => i.level === "out").length,
-          },
+          { label: "Products live", value: live.length },
+          { label: "Variants on sale", value: onVariants.length },
+          { label: "Without a price", value: missingPrices },
+          { label: "Drafts", value: drafts.length },
         ].map((s) => (
           <div key={s.label} className="card grid gap-1 p-4">
             <span className="text-sm text-muted">{s.label}</span>
@@ -282,31 +226,6 @@ export default async function OverviewPage({ searchParams }: PageProps<"/admin">
             )}
           </Section>
 
-          <Section
-            title="Stock to watch"
-            actions={
-              <Link href="/admin/inventory" className="btn btn-ghost btn-sm">
-                Inventory
-              </Link>
-            }
-          >
-            {!lowStock.length ? (
-              <p className="text-sm text-muted">No nut or sauce is running low.</p>
-            ) : (
-              <ul className="grid gap-2">
-                {lowStock.map((i) => (
-                  <li key={i.key}>
-                    <Link href="/admin/inventory#menu" className="flex items-center gap-3 rounded-xl p-2 hover:bg-blush/60">
-                      <Swatch color={i.color} size={16} />
-                      <span className="flex-1 font-medium text-plum">{i.name}</span>
-                      <span className="num text-sm">{stockLabel("grams", i.stock_grams)}</span>
-                      <StatusChip status={i.level} />
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </Section>
         </div>
       </div>
     </>

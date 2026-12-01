@@ -169,7 +169,7 @@ export function ManualOrderForm({
             <button type="button" className="btn btn-secondary btn-sm justify-self-start" onClick={() => setRows([...rows, { key: "", qty: 1 }])}>
               Add an item
             </button>
-            {!options.products.length && <p className="hint">Only active products show here. Activate products in the catalog first.</p>}
+            {!options.products.length && <p className="hint">Only active products show here. Make products active in Products first.</p>}
           </div>
           <label className="flex items-center gap-2 text-sm">
             <input type="checkbox" checked={f.allow_short_stock} onChange={(e) => set("allow_short_stock", e.target.checked)} className="size-4 accent-plum" />

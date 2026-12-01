@@ -154,51 +154,37 @@ export const getSettings = cache(async (): Promise<StoreSettings> => {
   return { ...EMPTY_SETTINGS, ...((data as unknown as Partial<StoreSettings>) ?? {}) };
 });
 
-/* ---------- The menu (made-to-order pouches: nut + sauce + size) ---------- */
-export type MenuSize = { id: string; slug: string; name_en: string; name_ar: string; tier: 1 | 2 | 3 };
-export type MenuBase = {
+/* ---------- Products with options (Shopify-style): Flavor × Pack, each combination priced ---------- */
+export type ShopValue = { id: string; label_en: string; label_ar: string; image: string | null };
+export type ShopOption = { id: string; position: number; name_en: string; name_ar: string; values: ShopValue[] };
+export type ShopVariant = { id: string; values: string[]; price: number; image: string | null };
+export type ShopProduct = {
   id: string;
   slug: string;
   name_en: string;
   name_ar: string;
-  visual: string;
-  display: "weight" | "size";
-  note_en: string | null;
-  note_ar: string | null;
-  /** The plain plate photo (storage path), and one per sauce: { [coatingId]: path }. */
-  image: string | null;
-  photos: Record<string, string>;
-  sizes: { size_id: string; grams: number; price: number }[];
+  short_en: string | null;
+  short_ar: string | null;
+  description_en: string | null;
+  description_ar: string | null;
+  color: string | null;
+  images: Img[];
+  options: ShopOption[];
+  variants: ShopVariant[];
 };
-export type MenuCoating = {
-  id: string;
-  slug: string;
-  name_en: string;
-  name_ar: string;
-  /** Short name for the buttons ("Dark"); falls back to the full name. */
-  label_en: string;
-  label_ar: string;
-  color: string;
-  visual: string;
-  note_en: string | null;
-  note_ar: string | null;
-  prices: { size_id: string; price: number }[];
-};
-/** sold_out: combinations that exist but are out of stock, as "<base>.<coating>.<size>". */
-export type Menu = { sizes: MenuSize[]; bases: MenuBase[]; coatings: MenuCoating[]; sold_out: string[] };
 
-/** Null when selling is switched off or nothing is priced yet. */
-export const getMenu = cache(async (): Promise<Menu | null> => {
+/** Live products, each with at least one priced variant. */
+export const getProducts = cache(async (): Promise<ShopProduct[]> => {
   await connection();
-  const { data, error } = await db().rpc("store_customizer");
-  if (error || !data) return null;
-  const a = data as unknown as Menu;
-  a.bases.forEach((b) => {
-    b.sizes = (b.sizes ?? []).map((z) => ({ ...z, grams: Number(z.grams), price: Number(z.price) }));
-    b.photos = b.photos ?? {};
+  const { data, error } = await db().rpc("store_products");
+  if (error || !Array.isArray(data)) return [];
+  const list = data as unknown as ShopProduct[];
+  list.forEach((p) => {
+    p.images = p.images ?? [];
+    p.options = p.options ?? [];
+    p.variants = (p.variants ?? []).map((v) => ({ ...v, price: Number(v.price) }));
   });
-  a.coatings.forEach((c) => (c.prices = (c.prices ?? []).map((z) => ({ ...z, price: Number(z.price) }))));
-  return a;
+  return list;
 });
 
 export const getContent = cache(async (page: string): Promise<Record<string, ContentBlock>> => {

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { mediaUrl } from "@/lib/supabase/env";
-import { getBundles, getCatalog, getContent, getMenu, getTestimonials } from "../data";
+import { getBundles, getCatalog, getContent, getProducts, getTestimonials } from "../data";
 import { dict, href, loc, type Lang } from "../i18n";
 import { OrbitStage } from "../components/orbit-stage";
 import { BundleCard } from "../components/bundle-card";
@@ -29,7 +29,7 @@ export function SectionHead({ eyebrow, title, text, action, id }: { eyebrow?: st
 
 export async function HomeView({ lang }: { lang: Lang }) {
   const t = dict[lang];
-  const [catalog, bundles, content, testimonials, menu] = await Promise.all([getCatalog(), getBundles(), getContent("home"), getTestimonials(), getMenu()]);
+  const [catalog, bundles, content, testimonials, products] = await Promise.all([getCatalog(), getBundles(), getContent("home"), getTestimonials(), getProducts()]);
   const block = (k: string) => content[k];
   const hero = block("home.hero")?.data;
 
@@ -223,7 +223,7 @@ export async function HomeView({ lang }: { lang: Lang }) {
           </div>
         </section>
 
-        <MenuSection data={menu} lang={lang} copy={block("home.bestsellers")?.data} />
+        <MenuSection products={products} lang={lang} copy={block("home.bestsellers")?.data} />
       </OrbitStage>
 
       {sections

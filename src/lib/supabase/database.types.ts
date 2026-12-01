@@ -16,7 +16,7 @@ export type Database = {
     Tables: {
       abandoned_checkouts: {
         Row: {
-          cart: Json
+          cart: NonNullable<Json>
           contacted: boolean
           created_at: string
           id: string
@@ -29,8 +29,9 @@ export type Database = {
           utm_medium: string | null
           utm_source: string | null
         }
+        ComputedFields: never
         Insert: {
-          cart?: Json
+          cart?: NonNullable<Json>
           contacted?: boolean
           created_at?: string
           id?: string
@@ -44,7 +45,7 @@ export type Database = {
           utm_source?: string | null
         }
         Update: {
-          cart?: Json
+          cart?: NonNullable<Json>
           contacted?: boolean
           created_at?: string
           id?: string
@@ -78,6 +79,7 @@ export type Database = {
           period_start: string
           platform: Database["public"]["Enums"]["ad_platform"]
         }
+        ComputedFields: never
         Insert: {
           amount: number
           campaign?: string | null
@@ -105,6 +107,7 @@ export type Database = {
           created_at: string
           email: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -128,6 +131,7 @@ export type Database = {
           type: string
           value: number | null
         }
+        ComputedFields: never
         Insert: {
           at?: string
           id?: never
@@ -195,6 +199,7 @@ export type Database = {
           utm_source: string | null
           visitor_id: string
         }
+        ComputedFields: never
         Insert: {
           area?: string | null
           cart_items?: number | null
@@ -273,6 +278,7 @@ export type Database = {
           sort: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           category_id?: string | null
           created_at?: string
@@ -310,6 +316,7 @@ export type Database = {
           box_config_id: string
           product_id: string
         }
+        ComputedFields: never
         Insert: {
           box_config_id: string
           product_id: string
@@ -348,6 +355,7 @@ export type Database = {
           sort: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -392,6 +400,7 @@ export type Database = {
           path: string
           sort: number
         }
+        ComputedFields: never
         Insert: {
           alt_ar?: string | null
           alt_en?: string | null
@@ -427,6 +436,7 @@ export type Database = {
           qty: number
           variant_id: string
         }
+        ComputedFields: never
         Insert: {
           bundle_id: string
           id?: string
@@ -477,6 +487,7 @@ export type Database = {
           status: Database["public"]["Enums"]["product_status"]
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description_ar?: string | null
@@ -519,6 +530,7 @@ export type Database = {
           sort: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description_ar?: string | null
@@ -559,6 +571,7 @@ export type Database = {
           sort: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           color: string
           created_at?: string
@@ -585,15 +598,16 @@ export type Database = {
       }
       content_blocks: {
         Row: {
-          data: Json
+          data: NonNullable<Json>
           is_visible: boolean
           key: string
           page: string
           sort: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
-          data?: Json
+          data?: NonNullable<Json>
           is_visible?: boolean
           key: string
           page?: string
@@ -601,7 +615,7 @@ export type Database = {
           updated_at?: string
         }
         Update: {
-          data?: Json
+          data?: NonNullable<Json>
           is_visible?: boolean
           key?: string
           page?: string
@@ -618,6 +632,7 @@ export type Database = {
           price: number | null
           size_id: string
         }
+        ComputedFields: never
         Insert: {
           base_id: string
           cost?: number | null
@@ -666,6 +681,7 @@ export type Database = {
           updated_at: string
           visual: string | null
         }
+        ComputedFields: never
         Insert: {
           base_id: string
           coating_share?: number
@@ -715,6 +731,7 @@ export type Database = {
           price: number | null
           size_id: string
         }
+        ComputedFields: never
         Insert: {
           coating_id: string
           cost?: number | null
@@ -760,6 +777,7 @@ export type Database = {
           updated_at: string
           visual: string | null
         }
+        ComputedFields: never
         Insert: {
           coating_id: string
           created_at?: string
@@ -807,6 +825,7 @@ export type Database = {
           image_path: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           base_id: string
           coating_id: string
@@ -848,6 +867,7 @@ export type Database = {
           tier: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -883,6 +903,7 @@ export type Database = {
           refused_count: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           flagged?: boolean
@@ -922,6 +943,7 @@ export type Database = {
           used_count: number
           value: number
         }
+        ComputedFields: never
         Insert: {
           code?: string | null
           created_at?: string
@@ -967,6 +989,7 @@ export type Database = {
           question_en: string
           sort: number
         }
+        ComputedFields: never
         Insert: {
           answer_ar: string
           answer_en: string
@@ -1001,6 +1024,7 @@ export type Database = {
           phone: string | null
           replied_at: string | null
         }
+        ComputedFields: never
         Insert: {
           body: string
           created_at?: string
@@ -1035,6 +1059,7 @@ export type Database = {
           unit: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -1065,6 +1090,7 @@ export type Database = {
           option_type_id: string
           sort: number
         }
+        ComputedFields: never
         Insert: {
           amount?: number | null
           created_at?: string
@@ -1104,6 +1130,7 @@ export type Database = {
           to_value: string | null
           type: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by?: string | null
@@ -1154,6 +1181,7 @@ export type Database = {
           unit_price: number
           variant_id: string | null
         }
+        ComputedFields: never
         Insert: {
           base_id?: string | null
           bundle_id?: string | null
@@ -1291,6 +1319,7 @@ export type Database = {
           utm_source: string | null
           utm_term: string | null
         }
+        ComputedFields: never
         Insert: {
           address_line: string
           apartment?: string | null
@@ -1396,6 +1425,7 @@ export type Database = {
           title_en: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           body_ar?: string
           body_en?: string
@@ -1423,6 +1453,7 @@ export type Database = {
           price: number | null
           template_id: string
         }
+        ComputedFields: never
         Insert: {
           cost?: number | null
           option_value_id: string
@@ -1461,6 +1492,7 @@ export type Database = {
           option_type_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           base_id?: string | null
           created_at?: string
@@ -1504,6 +1536,7 @@ export type Database = {
           product_id: string
           sort: number
         }
+        ComputedFields: never
         Insert: {
           alt_ar?: string | null
           alt_en?: string | null
@@ -1532,12 +1565,90 @@ export type Database = {
           },
         ]
       }
+      product_option_values: {
+        Row: {
+          created_at: string
+          id: string
+          image_path: string | null
+          label_ar: string
+          label_en: string
+          option_id: string
+          sort: number
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          image_path?: string | null
+          label_ar: string
+          label_en: string
+          option_id: string
+          sort?: number
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          image_path?: string | null
+          label_ar?: string
+          label_en?: string
+          option_id?: string
+          sort?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "product_option_values_option_id_fkey"
+            columns: ["option_id"]
+            isOneToOne: false
+            referencedRelation: "product_options"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      product_options: {
+        Row: {
+          created_at: string
+          id: string
+          name_ar: string
+          name_en: string
+          position: number
+          product_id: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          name_ar: string
+          name_en: string
+          position: number
+          product_id: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          name_ar?: string
+          name_en?: string
+          position?: number
+          product_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "product_options_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       products: {
         Row: {
           allergens_ar: string | null
           allergens_en: string | null
           base_id: string | null
-          category_id: string
+          category_id: string | null
           coating_id: string | null
           color: string | null
           created_at: string
@@ -1564,12 +1675,15 @@ export type Database = {
           storage_ar: string | null
           storage_en: string | null
           updated_at: string
+          _store_product_card: Json | null
+          _store_variants: Json | null
         }
+        ComputedFields: "_store_product_card" | "_store_variants"
         Insert: {
           allergens_ar?: string | null
           allergens_en?: string | null
           base_id?: string | null
-          category_id: string
+          category_id?: string | null
           coating_id?: string | null
           color?: string | null
           created_at?: string
@@ -1601,7 +1715,7 @@ export type Database = {
           allergens_ar?: string | null
           allergens_en?: string | null
           base_id?: string | null
-          category_id?: string
+          category_id?: string | null
           coating_id?: string | null
           color?: string | null
           created_at?: string
@@ -1705,6 +1819,7 @@ export type Database = {
           whatsapp_button: boolean
           whatsapp_number: string | null
         }
+        ComputedFields: never
         Insert: {
           admin_url?: string | null
           announcement_ar?: string | null
@@ -1795,6 +1910,7 @@ export type Database = {
           reason: Database["public"]["Enums"]["movement_reason"]
           variant_id: string | null
         }
+        ComputedFields: never
         Insert: {
           base_id?: string | null
           coating_id?: string | null
@@ -1877,6 +1993,7 @@ export type Database = {
           text_ar: string | null
           text_en: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -1904,43 +2021,59 @@ export type Database = {
           cost: number | null
           created_at: string
           id: string
+          image_path: string | null
           is_active: boolean
           label_ar: string | null
           label_en: string | null
           option_value_id: string | null
           price: number | null
           product_id: string
+          sku: string | null
           sort: number
           stock_qty: number
           updated_at: string
+          value1_id: string | null
+          value2_id: string | null
+          value3_id: string | null
         }
+        ComputedFields: never
         Insert: {
           cost?: number | null
           created_at?: string
           id?: string
+          image_path?: string | null
           is_active?: boolean
           label_ar?: string | null
           label_en?: string | null
           option_value_id?: string | null
           price?: number | null
           product_id: string
+          sku?: string | null
           sort?: number
           stock_qty?: number
           updated_at?: string
+          value1_id?: string | null
+          value2_id?: string | null
+          value3_id?: string | null
         }
         Update: {
           cost?: number | null
           created_at?: string
           id?: string
+          image_path?: string | null
           is_active?: boolean
           label_ar?: string | null
           label_en?: string | null
           option_value_id?: string | null
           price?: number | null
           product_id?: string
+          sku?: string | null
           sort?: number
           stock_qty?: number
           updated_at?: string
+          value1_id?: string | null
+          value2_id?: string | null
+          value3_id?: string | null
         }
         Relationships: [
           {
@@ -1955,6 +2088,27 @@ export type Database = {
             columns: ["product_id"]
             isOneToOne: false
             referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "variants_value1_id_fkey"
+            columns: ["value1_id"]
+            isOneToOne: false
+            referencedRelation: "product_option_values"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "variants_value2_id_fkey"
+            columns: ["value2_id"]
+            isOneToOne: false
+            referencedRelation: "product_option_values"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "variants_value3_id_fkey"
+            columns: ["value3_id"]
+            isOneToOne: false
+            referencedRelation: "product_option_values"
             referencedColumns: ["id"]
           },
         ]
@@ -1972,6 +2126,7 @@ export type Database = {
           product_id: string | null
           variant_id: string | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "variants_option_value_id_fkey"
@@ -2074,7 +2229,7 @@ export type Database = {
       }
       _compute_order: { Args: { p: Json }; Returns: Json }
       _custom_combos: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           available: boolean
           base_id: string
@@ -2083,7 +2238,7 @@ export type Database = {
           size_id: string
         }[]
       }
-      _custom_ready: { Args: never; Returns: boolean }
+      _custom_ready: { Args: Record<PropertyKey, never>; Returns: boolean }
       _delivery: { Args: { p_lat: number; p_lng: number }; Returns: Json }
       _delivery_fee: {
         Args: {
@@ -2114,17 +2269,47 @@ export type Database = {
       }
       _store_images: { Args: { p_product: string }; Returns: Json }
       _store_product_card: {
-        Args: { p: Database["public"]["Tables"]["products"]["Row"] }
+        Args: {
+          p: Omit<
+            Database["public"]["Tables"]["products"]["Row"],
+            Database["public"]["Tables"]["products"]["ComputedFields"]
+          >
+        }
         Returns: Json
       }
       _store_variants: {
-        Args: { p: Database["public"]["Tables"]["products"]["Row"] }
+        Args: {
+          p: Omit<
+            Database["public"]["Tables"]["products"]["Row"],
+            Database["public"]["Tables"]["products"]["ComputedFields"]
+          >
+        }
         Returns: Json
+      }
+      _variant_line: {
+        Args: { p_variant: string }
+        Returns: {
+          color: string
+          label_ar: string
+          label_en: string
+          name_ar: string
+          name_en: string
+          price: number
+          product_id: string
+          unit_cost: number
+          variant_id: string
+        }[]
       }
       _variant_price: {
         Args: {
-          p: Database["public"]["Tables"]["products"]["Row"]
-          v: Database["public"]["Tables"]["variants"]["Row"]
+          p: Omit<
+            Database["public"]["Tables"]["products"]["Row"],
+            Database["public"]["Tables"]["products"]["ComputedFields"]
+          >
+          v: Omit<
+            Database["public"]["Tables"]["variants"]["Row"],
+            Database["public"]["Tables"]["variants"]["ComputedFields"]
+          >
         }
         Returns: number
       }
@@ -2144,7 +2329,7 @@ export type Database = {
         Args: { p_from: string; p_to: string }
         Returns: Json
       }
-      analytics_live: { Args: never; Returns: Json }
+      analytics_live: { Args: Record<PropertyKey, never>; Returns: Json }
       analytics_query: {
         Args: {
           p_dims: string[]
@@ -2158,17 +2343,18 @@ export type Database = {
         }
         Returns: Json
       }
-      is_admin: { Args: never; Returns: boolean }
+      is_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
       is_admin_email: { Args: { p_email: string }; Returns: boolean }
       place_order: { Args: { p: Json }; Returns: Json }
-      store_bundles: { Args: never; Returns: Json }
-      store_catalog: { Args: never; Returns: Json }
+      store_bundles: { Args: Record<PropertyKey, never>; Returns: Json }
+      store_catalog: { Args: Record<PropertyKey, never>; Returns: Json }
       store_contact: { Args: { p: Json }; Returns: undefined }
-      store_customizer: { Args: never; Returns: Json }
+      store_customizer: { Args: Record<PropertyKey, never>; Returns: Json }
       store_order: { Args: { p_id: string }; Returns: Json }
       store_product: { Args: { p_slug: string }; Returns: Json }
+      store_products: { Args: Record<PropertyKey, never>; Returns: Json }
       store_quote: { Args: { p: Json }; Returns: Json }
-      store_settings: { Args: never; Returns: Json }
+      store_settings: { Args: Record<PropertyKey, never>; Returns: Json }
       store_track_checkout: { Args: { p: Json }; Returns: undefined }
       track_events: {
         Args: {

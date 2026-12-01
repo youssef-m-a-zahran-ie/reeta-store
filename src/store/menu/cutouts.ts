@@ -1,5 +1,3 @@
-import type { MenuBase, MenuCoating } from "../data";
-
 /**
  * Plate photos with the background taken out, in /public/menu/cut/<nut>-<sauce|plain>.webp.
  * `from` is the storage photo each one was cut from (the uuid in menu/<uuid>.webp): if the photo is
@@ -47,14 +45,9 @@ export const CUTOUTS: Record<string, { from?: string }> = {
   "pecan-white": { from: "763c9558-e5a3-47e5-80e1-726220ebfb10" },
 };
 
-export function cutoutFor(
-  base: MenuBase,
-  coat: MenuCoating | null,
-  photoSrc: string | null,
-): string | null {
-  const key = `${base.visual}-${coat && coat.visual !== "original" ? coat.visual : "plain"}`;
-  const c = CUTOUTS[key];
-  if (!c) return null;
-  if (c.from && !(photoSrc ?? "").includes(c.from)) return null;
-  return `/menu/cut/${key}.webp`;
+/** The cut-out version of a storage photo (menu/<uuid>.webp), if one was made from it. */
+export function cutoutForPath(path: string | null | undefined): string | null {
+  if (!path) return null;
+  for (const [key, c] of Object.entries(CUTOUTS)) if (c.from && path.includes(c.from)) return `/menu/cut/${key}.webp`;
+  return null;
 }

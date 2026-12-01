@@ -10,7 +10,7 @@ function refresh(id: string) {
   revalidatePath("/admin/orders");
   revalidatePath(`/admin/orders/${id}`);
   revalidatePath("/admin");
-  revalidatePath("/admin/inventory");
+  revalidatePath("/admin/products");
 }
 
 async function guarded(fn: () => Promise<ActionState>): Promise<ActionState> {

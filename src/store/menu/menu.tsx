@@ -5,70 +5,50 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useCart } from "../cart";
 import { track } from "../analytics";
 import { dict, href, loc, money, number, type Lang } from "../i18n";
-import type { Menu as MenuData, MenuBase, MenuCoating, MenuSize } from "../data";
+import type { ShopProduct, ShopVariant } from "../data";
+import { mediaUrl } from "@/lib/supabase/env";
 import { isNutKind, NutArt } from "./nut-art";
-import { cutoutOf, plateImage } from "./visuals";
-import { cutoutFor } from "./cutouts";
+import { cutoutForPath } from "./cutouts";
 
-const comboId = (b: string, c: string, z: string) => `${b}.${c}.${z}`;
-// How big the plate looks for each size (custom_sizes.tier). Before a size is picked: medium.
-const SCALE: Record<number, number> = { 1: 0.8, 2: 0.9, 3: 1 };
-// With a cut-out plate the backdrop stays put (medium size) and only the bowl changes; the large one spills over.
-const BOWL: Record<number, number> = { 1: 0.76, 2: 1, 3: 1.45 };
+type Sel = Record<string, string>;
+
+/** Which image a choice shows: the variant's own photo, else the chosen values' photo, else the product's. */
+function pathFor(p: ShopProduct, v: ShopVariant | null, sel: Sel): string | null {
+  if (v?.image) return v.image;
+  for (const o of p.options) {
+    const val = o.values.find((x) => x.id === sel[o.id]);
+    if (val?.image) return val.image;
+  }
+  return p.images[0]?.path ?? null;
+}
+const variantFor = (p: ShopProduct, sel: Sel) =>
+  p.variants.find((v) => p.options.every((o) => v.values.includes(sel[o.id]))) ?? null;
+const selOf = (p: ShopProduct, v: ShopVariant | undefined): Sel =>
+  Object.fromEntries(p.options.map((o) => [o.id, o.values.find((x) => v?.values.includes(x.id))?.id ?? ""]));
+const labelsOf = (p: ShopProduct, v: ShopVariant, l: Lang) =>
+  p.options.map((o) => o.values.find((x) => v.values.includes(x.id))).filter(Boolean).map((x) => loc(x!, "label", l)).join(" · ");
 
 /**
- * The whole shop on one page: four plates in a 2 × 2 grid. Tapping a plate opens a bottom sheet
- * (phones) or fills the side panel (laptop) with sauce, size and how many, then Add.
+ * The whole shop on one page: one plate per product. Tapping a plate opens a bottom sheet (phones)
+ * or fills the side panel (laptop) with the product's options (e.g. Flavor, Pack), then Add.
  */
-export function Menu({ data, lang }: { data: MenuData; lang: Lang }) {
+export function Menu({ products: all, lang, initial }: { products: ShopProduct[]; lang: Lang; initial?: string }) {
   const t = dict[lang].menu;
   const cart = useCart();
+  const products = useMemo(() => all.filter((p) => p.variants.length), [all]);
 
-  const bases = useMemo(() => data.bases.filter((b) => b.sizes.length), [data.bases]);
-  const coatings = useMemo(() => data.coatings.filter((c) => c.prices.length), [data.coatings]);
-  const soldOut = useMemo(() => new Set(data.sold_out), [data.sold_out]);
-
-  const [openId, setOpenId] = useState<string | null>(null);
-  const [coatId, setCoatId] = useState<string | null>(null);
-  const [sizeId, setSizeId] = useState<string | null>(null);
+  // /shop?p=<slug> opens that product right away.
+  const first = initial ? products.find((p) => p.slug === initial) : undefined;
+  const [openId, setOpenId] = useState<string | null>(first?.id ?? null);
+  const [sel, setSel] = useState<Sel>(() => (first ? selOf(first, first.variants[0]) : {}));
   const [qty, setQty] = useState(1);
   const [flash, setFlash] = useState<string | null>(null);
   const [wide, setWide] = useState(false);
 
-  const base = bases.find((b) => b.id === openId) ?? null;
-  const coat = coatings.find((c) => c.id === coatId) ?? null;
-
-  /* ---------- prices ---------- */
-  const basePrice = (b: MenuBase, z: string) => b.sizes.find((s) => s.size_id === z);
-  const coatPrice = (c: MenuCoating, z: string) => c.prices.find((p) => p.size_id === z)?.price;
-  const priceOf = (b: MenuBase, c: MenuCoating, z: string) => {
-    const bp = basePrice(b, z);
-    const cp = coatPrice(c, z);
-    return bp && cp !== undefined ? bp.price + cp : null;
-  };
-  // Price shown under a size: with the chosen sauce, or the cheapest sauce until one is chosen.
-  const sizePrice = (b: MenuBase, z: string) => {
-    if (coat) return priceOf(b, coat, z);
-    const list = coatings.map((c) => priceOf(b, c, z)).filter((p): p is number => p !== null);
-    return list.length ? Math.min(...list) : null;
-  };
-  const fromPrice = (b: MenuBase) => {
-    const list = b.sizes.map((s) => sizePrice(b, s.size_id)).filter((p): p is number => p !== null);
-    return list.length ? Math.min(...list) : null;
-  };
-  const sizesFor = (b: MenuBase) => data.sizes.filter((z) => basePrice(b, z.id) && (!coat || coatPrice(coat, z.id) !== undefined));
-  const isOut = (b: MenuBase, c: MenuCoating, z: string) => soldOut.has(comboId(b.id, c.id, z));
-
-  const sizes = base ? sizesFor(base) : [];
-  const size = sizes.find((z) => z.id === sizeId) ?? null;
-  const unit = base && coat && size ? priceOf(base, coat, size.id) : null;
-  const out = Boolean(base && coat && size && isOut(base, coat, size.id));
-  const canAdd = unit !== null && !out;
-
-  const sizeLabel = (b: MenuBase, z: MenuSize, l: Lang) => {
-    const bp = basePrice(b, z.id);
-    return b.display === "weight" && bp ? `${number(bp.grams, l)} ${dict[l].menu.g}` : loc(z, "name", l);
-  };
+  const product = products.find((p) => p.id === openId) ?? null;
+  const variant = product ? variantFor(product, sel) : null;
+  const fromPrice = (p: ShopProduct) => Math.min(...p.variants.map((v) => v.price));
+  const canAdd = variant !== null;
 
   /* ---------- open / close ---------- */
   useEffect(() => {
@@ -82,25 +62,30 @@ export function Menu({ data, lang }: { data: MenuData; lang: Lang }) {
   const panelRef = useRef<HTMLDivElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
   const lastPlate = useRef<HTMLButtonElement | null>(null);
-  const sheetOpen = !wide && base !== null;
+  const sheetOpen = !wide && product !== null;
 
-  /** What's chosen when a plate opens: Original (plain) and the medium size, when they can be bought (one tap to add). */
-  function preselect(b: MenuBase) {
-    const milk = coatings.find((c) => c.visual === "original") ?? coatings.find((c) => c.visual === "milk");
-    const medium = data.sizes.find((z) => z.tier === 2 && basePrice(b, z.id));
-    const ok = Boolean(milk && medium && coatPrice(milk, medium.id) !== undefined && !isOut(b, milk, medium.id));
-    setCoatId(ok ? milk!.id : null);
-    setSizeId(ok ? medium!.id : null);
+  /** A plate opens on its first variant (e.g. Original · 1 pouch): one tap to add. */
+  function preselect(p: ShopProduct) {
+    setSel(selOf(p, p.variants[0]));
     setQty(1);
   }
 
-  function open(b: MenuBase, from: HTMLButtonElement) {
+  function open(p: ShopProduct, from: HTMLButtonElement | null) {
     lastPlate.current = from;
-    if (b.id !== openId) preselect(b);
-    setOpenId(b.id);
-    track("view_item", { items: [{ id: b.id, name: b.name_en, price: fromPrice(b) ?? 0, qty: 1 }] });
+    if (p.id !== openId) preselect(p);
+    setOpenId(p.id);
+    track("view_item", { items: [{ id: p.id, name: p.name_en, price: fromPrice(p), qty: 1 }] });
     if (wide) panelRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }
+
+  /** Picking a value keeps the other choices when that combination exists, else jumps to the first one that does. */
+  function pick(p: ShopProduct, optionId: string, valueId: string) {
+    const next = { ...sel, [optionId]: valueId };
+    if (variantFor(p, next)) return setSel(next);
+    const v = p.variants.find((x) => x.values.includes(valueId));
+    if (v) setSel(selOf(p, v));
+  }
+
 
   const close = useCallback(() => {
     setOpenId(null);
@@ -149,87 +134,76 @@ export function Menu({ data, lang }: { data: MenuData; lang: Lang }) {
   const addBtn = useRef<HTMLButtonElement>(null);
   const flashTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   function onAdd() {
-    if (!base || !coat || !size || unit === null || !canAdd) return;
-    const id = comboId(base.id, coat.id, size.id);
-    const img = plateImage(base, coat);
+    if (!product || !variant) return;
+    const path = pathFor(product, variant, sel);
     cart.add(
       {
-        key: `c:${id}`,
-        kind: "custom",
-        id,
-        slug: "",
-        name_en: `${base.name_en} · ${coat.label_en}`,
-        name_ar: `${base.name_ar} · ${coat.label_ar}`,
-        label_en: sizeLabel(base, size, "en"),
-        label_ar: sizeLabel(base, size, "ar"),
-        price: unit,
-        color: coat.color,
-        image: cutoutFor(base, coat, img?.src ?? null) ?? (img ? cutoutOf(img.src) : null),
+        key: `v:${variant.id}`,
+        kind: "variant",
+        id: variant.id,
+        slug: product.slug,
+        name_en: product.name_en,
+        name_ar: product.name_ar,
+        label_en: labelsOf(product, variant, "en"),
+        label_ar: labelsOf(product, variant, "ar"),
+        price: variant.price,
+        color: product.color ?? "#5b4659",
+        image: cutoutForPath(path) ?? mediaUrl(path) ?? null,
       },
       qty,
       addBtn.current,
     );
-    const msg = `${t.added} · ${money(unit * qty, lang)}`;
+    const msg = `${t.added} · ${money(variant.price * qty, lang)}`;
     setFlash(msg);
     if (flashTimer.current) clearTimeout(flashTimer.current);
     flashTimer.current = setTimeout(() => setFlash(null), 2600);
-    if (wide) {
-      preselect(base);
-    } else {
-      close();
-    }
+    if (wide) preselect(product);
+    else close();
   }
   useEffect(() => () => void (flashTimer.current && clearTimeout(flashTimer.current)), []);
 
-  // Pouches of each nut already in the cart, for the badge on its plate.
+  // Items of each product already in the cart, for the badge on its plate.
   const inCart = useMemo(() => {
     const m = new Map<string, number>();
-    for (const i of cart.items) if (i.kind === "custom") m.set(i.id.split(".")[0], (m.get(i.id.split(".")[0]) ?? 0) + i.qty);
+    for (const i of cart.items) if (i.kind === "variant") m.set(i.slug, (m.get(i.slug) ?? 0) + i.qty);
     return m;
   }, [cart.items]);
 
-  /* ---------- the button that says what's next ---------- */
-  const cta = !coat ? t.chooseSauce : !size ? t.chooseSize : out ? t.soldOut : unit !== null ? t.add(money(unit * qty, lang)) : t.chooseSize;
+  const missing = product?.options.find((o) => !sel[o.id]);
+  const cta = missing ? t.choose(loc(missing, "name", lang)) : variant ? t.add(money(variant.price * qty, lang)) : t.soldOut;
 
-  if (!bases.length) return null;
-  const scale = SCALE[size?.tier ?? 2] ?? 0.9;
-  const bowl = BOWL[size?.tier ?? 2] ?? 1;
+  if (!products.length) return null;
+  const headPath = product ? pathFor(product, variant, sel) : null;
+  const headCut = cutoutForPath(headPath);
 
   return (
     <>
       <div className="grid items-start gap-6 md:grid-cols-[minmax(0,1fr)_minmax(340px,400px)] lg:gap-10">
         {/* ---------- The plates ---------- */}
         <div className="plate-grid reveal-group grid grid-cols-2 gap-3 sm:gap-4">
-          {bases.map((b) => {
-            const img = plateImage(b, null);
-            const from = fromPrice(b);
-            const n = inCart.get(b.id) ?? 0;
+          {products.map((p) => {
+            const path = p.images[0]?.path ?? pathFor(p, p.variants[0], selOf(p, p.variants[0]));
+            const cut = cutoutForPath(path);
+            const n = inCart.get(p.slug) ?? 0;
             return (
               <button
-                key={b.id}
+                key={p.id}
                 type="button"
                 className="plate-card"
-                aria-pressed={openId === b.id}
+                aria-pressed={openId === p.id}
                 aria-haspopup={wide ? undefined : "dialog"}
-                onClick={(e) => open(b, e.currentTarget)}
+                onClick={(e) => open(p, e.currentTarget)}
               >
                 {n > 0 && (
                   <span className="plate-badge num" aria-label={t.inCart(n)}>
                     {number(n, lang)}
                   </span>
                 )}
-                <span className="plate" data-plate={b.visual}>
-                  {cutoutFor(b, null, img?.src ?? null) ? (
-                    <PlateStage src={cutoutFor(b, null, img?.src ?? null)!} scale={1} />
-                  ) : (
-                    <>
-                      {img?.kind !== "photo" && <span className="plate-disc" aria-hidden="true" />}
-                      <PlateVisual base={b} img={img} />
-                    </>
-                  )}
+                <span className="plate" data-plate={p.slug}>
+                  {cut ? <PlateStage src={cut} scale={1} /> : <PlatePhoto src={mediaUrl(path)} slug={p.slug} />}
                 </span>
-                <span className="eyebrow text-cocoa">{loc(b, "name", lang)}</span>
-                {from !== null && <span className="text-[14px] text-cocoa/70 tabular-nums">{t.from(money(from, lang))}</span>}
+                <span className="eyebrow text-cocoa">{loc(p, "name", lang)}</span>
+                <span className="text-[14px] text-cocoa/70 tabular-nums">{t.from(money(fromPrice(p), lang))}</span>
               </button>
             );
           })}
@@ -258,28 +232,23 @@ export function Menu({ data, lang }: { data: MenuData; lang: Lang }) {
             <span className="h-1.5 w-11 rounded-full bg-cocoa/15" />
           </div>
 
-          {base ? (
+          {product ? (
             <>
               <div className="overflow-y-auto overscroll-contain px-5 pb-4 md:px-5 md:pt-4">
-                {/* Head: the plate changes with the sauce and grows with the size */}
+                {/* Head: the plate changes with the choice */}
                 <div className="flex items-center gap-4 md:grid md:justify-items-center md:gap-2 md:text-center">
                   <div className="relative grid size-[124px] flex-none place-items-center md:size-[200px]">
-                    {cutoutFor(base, coat, plateImage(base, coat)?.src ?? null) ? (
-                      <PlateStage src={cutoutFor(base, coat, plateImage(base, coat)?.src ?? null)!} scale={bowl} fadeKey={`${base.id}.${coat?.id ?? ""}`} />
+                    {headCut ? (
+                      <PlateStage src={headCut} scale={1} fadeKey={headCut} />
                     ) : (
-                      <span className="absolute inset-0 grid place-items-center transition-transform duration-500 ease-[cubic-bezier(.34,1.4,.5,1)]" style={{ transform: `scale(${scale})` }}>
-                        {plateImage(base, coat)?.kind !== "photo" && <span className="plate-disc" aria-hidden="true" />}
-                        <PlateVisual key={`${base.id}.${coat?.id ?? ""}`} base={base} img={plateImage(base, coat)} fade />
-                      </span>
+                      <PlatePhoto key={headPath ?? ""} src={mediaUrl(headPath)} slug={product.slug} fade />
                     )}
                   </div>
                   <div className="grid min-w-0 flex-1 gap-1">
                     <h3 id="menu-panel-title" ref={titleRef} tabIndex={-1} className="text-[30px] leading-tight font-semibold outline-none md:text-[34px]">
-                      {loc(base, "name", lang)}
+                      {loc(product, "name", lang)}
                     </h3>
-                    <p className="min-h-[1.4em] text-[14px] text-cocoa/70">
-                      {[coat && loc(coat, "label", lang), size && sizeLabel(base, size, lang)].filter(Boolean).join(" · ") || loc(base, "note", lang)}
-                    </p>
+                    <p className="min-h-[1.4em] text-[14px] text-cocoa/70">{variant ? labelsOf(product, variant, lang) : loc(product, "short", lang)}</p>
                   </div>
                   <button type="button" onClick={close} className="menu-close grid size-11 flex-none place-items-center self-start rounded-full bg-cream text-cocoa" aria-label={t.close}>
                     <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
@@ -288,61 +257,47 @@ export function Menu({ data, lang }: { data: MenuData; lang: Lang }) {
                   </button>
                 </div>
 
-                {/* Sauce */}
-                <fieldset className="mt-5 grid gap-2.5">
-                  <legend className="eyebrow mb-2.5">{t.sauce}</legend>
-                  <div className="grid grid-cols-2 gap-2" role="radiogroup" aria-label={t.sauce}>
-                    {coatings.map((c) => {
-                      const avail = base.sizes.some((s) => coatPrice(c, s.size_id) !== undefined);
-                      return (
-                        <button
-                          key={c.id}
-                          type="button"
-                          role="radio"
-                          aria-checked={c.id === coatId}
-                          disabled={!avail}
-                          className="choice"
-                          onClick={() => {
-                            setCoatId(c.id);
-                            if (size && coatPrice(c, size.id) === undefined) setSizeId(null);
-                          }}
-                        >
-                          <span
-                            className="choice-dot"
-                            style={c.visual === "original" ? { background: "transparent", boxShadow: "inset 0 0 0 1.5px currentColor" } : { background: c.color }}
-                            aria-hidden="true"
-                          />
-                          <span className="truncate">{loc(c, "label", lang)}</span>
-                        </button>
-                      );
-                    })}
-                  </div>
-                </fieldset>
-
-                {/* Size */}
-                <fieldset className="mt-5 grid gap-2.5">
-                  <legend className="eyebrow mb-2.5">{t.size}</legend>
-                  <div className="grid grid-cols-3 gap-2" role="radiogroup" aria-label={t.size}>
-                    {sizes.map((z) => {
-                      const p = sizePrice(base, z.id);
-                      const zOut = coat ? isOut(base, coat, z.id) : false;
-                      return (
-                        <button
-                          key={z.id}
-                          type="button"
-                          role="radio"
-                          aria-checked={z.id === sizeId}
-                          disabled={zOut}
-                          className="choice choice-size"
-                          onClick={() => setSizeId(z.id)}
-                        >
-                          <span className="text-[17px] font-semibold tabular-nums">{sizeLabel(base, z, lang)}</span>
-                          <span className="text-[13px] tabular-nums opacity-75">{zOut ? t.soldOut : p !== null ? money(p, lang) : ""}</span>
-                        </button>
-                      );
-                    })}
-                  </div>
-                </fieldset>
+                {/* One group per option (Flavor, Pack, …). The last one shows prices. */}
+                {product.options.map((o, oi) => {
+                  const last = oi === product.options.length - 1;
+                  const pictures = o.values.some((v) => v.image);
+                  const name = loc(o, "name", lang);
+                  return (
+                    <fieldset key={o.id} className="mt-5 grid gap-2.5">
+                      <legend className="eyebrow mb-2.5">{name}</legend>
+                      <div className={`grid gap-2 ${pictures ? "grid-cols-2" : "grid-cols-3"}`} role="radiogroup" aria-label={name}>
+                        {o.values.map((val) => {
+                          const exists = product.variants.some((v) => v.values.includes(val.id));
+                          const price = last ? variantFor(product, { ...sel, [o.id]: val.id })?.price : undefined;
+                          return (
+                            <button
+                              key={val.id}
+                              type="button"
+                              role="radio"
+                              aria-checked={sel[o.id] === val.id}
+                              disabled={!exists}
+                              className={pictures ? "choice" : "choice choice-size"}
+                              onClick={() => pick(product, o.id, val.id)}
+                            >
+                              {pictures &&
+                                (val.image ? (
+                                  // eslint-disable-next-line @next/next/no-img-element
+                                  <img src={cutoutForPath(val.image) ?? mediaUrl(val.image)!} alt="" className="choice-thumb" width={28} height={28} loading="lazy" />
+                                ) : (
+                                  <span className="choice-dot" style={{ background: "transparent", boxShadow: "inset 0 0 0 1.5px currentColor" }} aria-hidden="true" />
+                                ))}
+                              <span className={pictures ? "truncate" : "text-[16px] font-semibold"}>{loc(val, "label", lang)}</span>
+                              {!pictures && price !== undefined && <span className="text-[13px] tabular-nums opacity-75">{money(price, lang)}</span>}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </fieldset>
+                  );
+                })}
+                {product.description_en || product.description_ar ? (
+                  <p className="mt-5 text-[14px] leading-relaxed whitespace-pre-line text-cocoa/75">{loc(product, "description", lang)}</p>
+                ) : null}
               </div>
 
               {/* Footer: how many + add */}
@@ -374,9 +329,9 @@ export function Menu({ data, lang }: { data: MenuData; lang: Lang }) {
           ) : (
             <div className="hidden justify-items-center gap-4 px-6 py-14 text-center md:grid">
               <div className="flex -space-x-3" aria-hidden="true">
-                {bases.filter((b) => isNutKind(b.visual)).map((b, i) => (
-                  <span key={b.id} className="float block size-14" style={{ "--fd": `${-i * 0.8}s` } as React.CSSProperties}>
-                    {isNutKind(b.visual) && <NutArt kind={b.visual} className="size-full" />}
+                {products.filter((p) => isNutKind(p.slug)).map((p, i) => (
+                  <span key={p.id} className="float block size-14" style={{ "--fd": `${-i * 0.8}s` } as React.CSSProperties}>
+                    {isNutKind(p.slug) && <NutArt kind={p.slug} className="size-full" />}
                   </span>
                 ))}
               </div>
@@ -418,10 +373,8 @@ function PlateStage({ src, scale, fadeKey }: { src: string; scale: number; fadeK
   );
 }
 
-function PlateVisual({ base, img, fade = false }: { base: MenuBase; img: ReturnType<typeof plateImage>; fade?: boolean }) {
-  if (img) {
-    // eslint-disable-next-line @next/next/no-img-element
-    return <img src={img.src} alt="" width={800} height={800} decoding="async" className={`plate-img ${img.kind === "piece" ? "is-piece" : ""} ${fade ? "fade-in" : ""}`} draggable={false} />;
-  }
-  return isNutKind(base.visual) ? <NutArt kind={base.visual} className={`plate-img is-piece ${fade ? "fade-in" : ""}`} /> : null;
+function PlatePhoto({ src, slug, fade = false }: { src: string | null | undefined; slug: string; fade?: boolean }) {
+  // eslint-disable-next-line @next/next/no-img-element
+  if (src) return <img src={src} alt="" width={800} height={800} decoding="async" className={`plate-img ${fade ? "fade-in" : ""}`} draggable={false} />;
+  return isNutKind(slug) ? <NutArt kind={slug} className={`plate-img is-piece ${fade ? "fade-in" : ""}`} /> : <span className="plate-disc" aria-hidden="true" />;
 }

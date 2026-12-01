@@ -4,25 +4,29 @@ import type { VariantOption } from "./bundle-form";
 
 type Supa = NonNullable<Awaited<ReturnType<typeof getAdmin>>>["supabase"];
 
-/** Every sellable product size, for picking box contents. */
+/** Every sellable variant (e.g. "Almond · Milk Choco · 3 pouches"), for bundles and manual orders. */
 export async function loadVariantOptions(supabase: Supa): Promise<VariantOption[]> {
-  const [{ data: variants }, { data: prices }] = await Promise.all([
+  const [{ data: variants }, { data: values }] = await Promise.all([
     supabase
       .from("variants")
-      .select("id, is_active, label_en, sort, option_values(label_en, sort), products!inner(name_en, status, sort, color, coatings(color))")
+      .select("id, is_active, sort, price, cost, value1_id, value2_id, value3_id, products!inner(name_en, status, sort, color)")
+      .is("option_value_id", null)
       .neq("products.status", "archived"),
-    supabase.from("variant_prices").select("variant_id, price, cost"),
+    supabase.from("product_option_values").select("id, label_en"),
   ]);
-  const priceOf = new Map((prices ?? []).map((p) => [p.variant_id, p]));
+  const label = new Map((values ?? []).map((v) => [v.id, v.label_en]));
   return (variants ?? [])
     .filter((v) => v.is_active)
-    .sort((a, b) => (a.products?.sort ?? 0) - (b.products?.sort ?? 0) || (a.option_values?.sort ?? a.sort) - (b.option_values?.sort ?? b.sort))
-    .map((v) => ({
-      id: v.id,
-      label: `${v.products?.name_en} · ${v.option_values?.label_en ?? v.label_en ?? "Standard"}`,
-      price: priceOf.get(v.id)?.price ?? null,
-      cost: priceOf.get(v.id)?.cost ?? null,
-      color: v.products?.color ?? v.products?.coatings?.color ?? null,
-      active: v.products?.status === "active",
-    }));
+    .sort((a, b) => (a.products?.sort ?? 0) - (b.products?.sort ?? 0) || a.sort - b.sort)
+    .map((v) => {
+      const parts = [v.value1_id, v.value2_id, v.value3_id].filter((x): x is string => Boolean(x)).map((x) => label.get(x) ?? "");
+      return {
+        id: v.id,
+        label: [v.products?.name_en, ...parts].join(" · "),
+        price: v.price,
+        cost: v.cost,
+        color: v.products?.color ?? null,
+        active: v.products?.status === "active",
+      };
+    });
 }

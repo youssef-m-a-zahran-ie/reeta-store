@@ -111,14 +111,6 @@ export function Tabs({ items, current }: { items: { href: string; label: string 
   );
 }
 
-export const CATALOG_TABS = [
-  { href: "/admin/catalog/products", label: "Products" },
-  { href: "/admin/catalog/categories", label: "Categories" },
-  { href: "/admin/catalog/bases", label: "Bases" },
-  { href: "/admin/catalog/coatings", label: "Coatings" },
-  { href: "/admin/catalog/options", label: "Options" },
-  { href: "/admin/catalog/prices", label: "Price templates" },
-];
 
 export const BRAND_COLORS: { value: string; name: string }[] = [
   { value: "#3a2420", name: "Cocoa" },

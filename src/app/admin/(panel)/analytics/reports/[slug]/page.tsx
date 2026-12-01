@@ -55,7 +55,7 @@ export default async function ReportPage({ params, searchParams }: PageProps<"/a
 
       {!complete && (
         <p className="mb-4 rounded-xl bg-honey/25 px-4 py-2.5 text-sm" role="note">
-          Some items sold in this period have no cost set, so profit looks higher than it is. Add costs in <Link href="/admin/menu" className="underline underline-offset-2">Menu</Link>.
+          Some items sold in this period have no cost set, so profit looks higher than it is. Add costs in <Link href="/admin/products" className="underline underline-offset-2">Products</Link>.
         </p>
       )}
 

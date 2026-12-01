@@ -1,16 +1,12 @@
 import Link from "next/link";
-import { notFound } from "next/navigation";
-import { getBundles, getCatalog, getContent, getFaqs, getMenu, getPage, getProduct, getSettings } from "../data";
+import { notFound, redirect } from "next/navigation";
+import { getBundles, getContent, getFaqs, getPage, getProducts, getSettings } from "../data";
 import { MenuSection } from "../menu/section";
 import { dict, href, loc, type Lang } from "../i18n";
-import { ShopBrowser } from "../components/shop-browser";
-import { ProductBuy } from "../components/product-buy";
-import { ProductCard } from "../components/product-card";
 import { BundleCard } from "../components/bundle-card";
 import { waLink } from "../components/whatsapp";
 import { ContactForm } from "../components/contact-form";
 import { RichText } from "../components/rich-text";
-import { TrackView } from "../components/track";
 import { EmptyOrbit, OrbitDecor } from "../components/orbit-decor";
 import { SectionHead } from "./home";
 
@@ -37,117 +33,23 @@ export async function ShopView({
   category: string | null;
   searchParams: Record<string, string | string[] | undefined>;
 }) {
-  const t = dict[lang];
-  // The shop is the menu: four nuts, each with a sauce and a size. Category pages keep the older catalog.
-  if (!category) {
-    const [menu, content] = await Promise.all([getMenu(), getContent("home")]);
-    return (
-      <main>
-        <MenuSection data={menu} lang={lang} heading="h1" copy={content["home.bestsellers"]?.data} />
-      </main>
-    );
-  }
-  const catalog = await getCatalog();
-  const cat = category ? catalog.categories.find((c) => c.slug === category) : null;
-  if (category && !cat) notFound();
-  const flavor = typeof searchParams.flavor === "string" ? searchParams.flavor : undefined;
-  const base = typeof searchParams.base === "string" ? searchParams.base : undefined;
-
+  // The shop is the menu: one plate per product, each with its options (Flavor, Pack…).
+  if (category) redirect(href(lang, "/shop"));
+  const [products, content] = await Promise.all([getProducts(), getContent("home")]);
+  const p = typeof searchParams.p === "string" ? searchParams.p : undefined;
   return (
     <main>
-      <PageTop eyebrow={t.shop.eyebrow} title={cat ? loc(cat, "name", lang) : t.shop.title} text={cat ? loc(cat, "description", lang) : undefined} />
-      <div className="mx-auto max-w-[1200px] px-4 pt-10 md:px-6">
-        <ShopBrowser catalog={catalog} lang={lang} category={cat?.slug ?? null} initial={{ flavor, base }} />
-      </div>
+      <MenuSection products={products} initial={p} lang={lang} heading="h1" copy={content["home.bestsellers"]?.data} />
     </main>
   );
 }
 
 /* ---------- Product ---------- */
-export async function ProductView({ lang, slug }: { lang: Lang; slug: string }) {
-  const t = dict[lang];
-  const [product, catalog] = await Promise.all([getProduct(slug), getCatalog()]);
-  if (!product || !product.variants.length) notFound();
-
-  const related = catalog.products
-    .filter((p) => p.id !== product.id)
-    .map((p) => ({ p, score: (p.base_slug === product.base_slug ? 2 : 0) + (p.coating_slug === product.coating_slug ? 1 : 0) }))
-    .filter((x) => x.score > 0)
-    .sort((a, b) => b.score - a.score)
-    .slice(0, 4)
-    .map((x) => x.p);
-
-  const details = [
-    { key: "description", title: t.product.description },
-    { key: "ingredients", title: t.product.ingredients },
-    { key: "allergens", title: t.product.allergens },
-    { key: "storage", title: t.product.storage },
-  ].filter((d) => loc(product, d.key, lang));
-
-  const color = product.color ?? "#f5ead8";
-  const catName = (id: string) => loc(catalog.categories.find((c) => c.id === id), "name", lang);
-
-  return (
-    <main>
-      {/* Each product page takes on the color of its coating. */}
-      <div style={{ background: `color-mix(in srgb, ${color} 16%, var(--page))` }} className="px-4 pt-6 pb-14 md:px-6 md:pt-10 md:pb-20">
-        <div className="mx-auto grid max-w-[1200px] gap-6">
-          <nav aria-label="Breadcrumb" className="text-sm text-cocoa/70">
-            <Link href={href(lang, "/shop")} className="underline-offset-4 hover:underline">
-              {t.nav.shop}
-            </Link>
-            <span className="mx-2" aria-hidden="true">
-              /
-            </span>
-            <Link href={href(lang, `/shop/${product.category_slug}`)} className="underline-offset-4 hover:underline">
-              {loc(product, "category_name", lang)}
-            </Link>
-          </nav>
-          <ProductBuy product={product} lang={lang} />
-          <TrackView
-            item={{
-              id: product.variants[0]?.id ?? product.id,
-              name: product.name_en,
-              price: product.variants.find((v) => v.price !== null)?.price ?? 0,
-              qty: 1,
-              variant: product.variants[0]?.label_en ?? null,
-            }}
-          />
-        </div>
-      </div>
-
-      {details.length > 0 && (
-        <section className="px-4 py-12 md:px-6 md:py-16">
-          <div className="mx-auto grid max-w-3xl gap-3">
-            {details.map((d, i) => (
-              <details key={d.key} open={i === 0} className="group rounded-[24px] bg-cream/70 px-5 py-4 open:bg-cream">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-xl font-medium text-plum [&::-webkit-details-marker]:hidden">
-                  {d.title}
-                  <span className="grid size-8 place-items-center rounded-full bg-white/70 text-lg transition-transform group-open:rotate-45" aria-hidden="true">
-                    +
-                  </span>
-                </summary>
-                <p className="mt-3 leading-relaxed whitespace-pre-line text-cocoa/85">{loc(product, d.key, lang)}</p>
-              </details>
-            ))}
-          </div>
-        </section>
-      )}
-
-      {related.length > 0 && (
-        <section className="px-4 py-12 md:px-6" aria-labelledby="h-related">
-          <div className="mx-auto max-w-[1200px]">
-            <SectionHead id="h-related" title={t.product.related} />
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-              {related.map((p) => (
-                <ProductCard key={p.id} product={p} lang={lang} categoryName={catName(p.category_id)} />
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
-    </main>
-  );
+// A product opens on the shop page, in the same sheet as tapping its plate.
+export async function ProductView({ lang, slug }: { lang: Lang; slug: string }): Promise<never> {
+  const products = await getProducts();
+  if (!products.some((p) => p.slug === slug)) notFound();
+  redirect(`${href(lang, "/shop")}?p=${encodeURIComponent(slug)}`);
 }
 
 /* ---------- Bundles ---------- */

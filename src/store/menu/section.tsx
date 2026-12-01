@@ -1,16 +1,19 @@
 import { dict, loc, type Lang } from "../i18n";
-import type { Menu as MenuData } from "../data";
+import type { ShopProduct } from "../data";
 import { EmptyOrbit } from "../components/orbit-decor";
 import { Menu } from "./menu";
 
 /** The menu with its heading: used on the home page and on /shop. */
 export function MenuSection({
-  data,
+  products,
+  initial,
   lang,
   heading = "h2",
   copy,
 }: {
-  data: MenuData | null;
+  products: ShopProduct[];
+  /** Slug of a product to open right away (from /shop?p=…). */
+  initial?: string;
   lang: Lang;
   heading?: "h1" | "h2";
   /** The "home.bestsellers" content block: eyebrow, title, text (each _en/_ar). */
@@ -29,7 +32,7 @@ export function MenuSection({
           </H>
           <p className="text-[16px] text-cocoa/75 md:text-lg">{c("text", t.sub)}</p>
         </div>
-        {data ? <Menu data={data} lang={lang} /> : <EmptyOrbit text={t.empty} />}
+        {products.length ? <Menu products={products} lang={lang} initial={initial} /> : <EmptyOrbit text={t.empty} />}
       </div>
     </section>
   );
