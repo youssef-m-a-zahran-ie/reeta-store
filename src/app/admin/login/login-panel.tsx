@@ -17,7 +17,7 @@ export function LoginPanel({ notice }: { notice: string | null }) {
         </h1>
         <p className="text-sm text-muted">
           {mode === "signin"
-            ? "Manage products, stock and orders."
+            ? "Manage products and orders."
             : mode === "setup"
               ? "First time here? Choose a password. We'll email you a link to confirm."
               : "We'll email you a link to choose a new password."}
