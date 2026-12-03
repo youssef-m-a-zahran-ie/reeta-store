@@ -6,7 +6,7 @@ import { Notice } from "@/components/admin/form-bits";
 import type { ActionState } from "@/lib/admin/state";
 import { saveOptions, type OptionInput } from "../actions";
 
-type Opt = { key: string; id?: string; name_en: string; name_ar: string; values: { key: string; id?: string; label_en: string; label_ar: string }[] };
+type Opt = { key: string; id?: string; name_en: string; name_ar: string; values: { key: string; id?: string; label_en: string; label_ar: string; color?: string | null }[] };
 
 const PRESETS = [
   { name_en: "Flavor", name_ar: "الطعم" },
@@ -46,7 +46,7 @@ export function OptionsEditor({ productId, options }: { productId: string; optio
         id: o.id,
         name_en: o.name_en,
         name_ar: o.name_ar,
-        values: o.values.map((v) => ({ id: v.id, label_en: v.label_en, label_ar: v.label_ar })),
+        values: o.values.map((v) => ({ id: v.id, label_en: v.label_en, label_ar: v.label_ar, color: v.color ?? null })),
       }));
       const res = await saveOptions(productId, payload);
       setState(res);
@@ -80,10 +80,24 @@ export function OptionsEditor({ productId, options }: { productId: string; optio
           </div>
 
           <div className="grid gap-2">
-            <span className="hint">Values</span>
+            <span className="hint">Values · the circle is an optional color the store shows as a dot</span>
             {o.values.map((v, vi) => (
               <div key={v.key} className="flex items-center gap-2">
                 <span className="num w-5 text-center text-xs text-muted">{vi + 1}</span>
+                <label
+                  className={`relative grid size-9 flex-none cursor-pointer place-items-center rounded-full ${v.color ? "shadow-[inset_0_0_0_1px_rgb(58_36_32/0.2)]" : "border-[1.5px] border-dashed border-plum/30 text-[11px] text-muted"}`}
+                  style={v.color ? { background: v.color } : undefined}
+                  title={v.color ? "Change the color" : "Add a color (optional)"}
+                >
+                  {!v.color && "+"}
+                  <input
+                    type="color"
+                    className="sr-only"
+                    value={v.color ?? "#a0673f"}
+                    aria-label={`Color of ${v.label_en || "value"}`}
+                    onChange={(e) => edit((l) => ((l[oi].values[vi].color = e.target.value), l))}
+                  />
+                </label>
                 <input
                   className="input min-w-0 flex-1"
                   value={v.label_en}
@@ -99,6 +113,15 @@ export function OptionsEditor({ productId, options }: { productId: string; optio
                   aria-label={`Value ${vi + 1} in Arabic`}
                   onChange={(e) => edit((l) => ((l[oi].values[vi].label_ar = e.target.value), l))}
                 />
+                {v.color && (
+                  <button
+                    type="button"
+                    className="flex-none text-xs text-muted underline-offset-4 hover:underline"
+                    onClick={() => edit((l) => ((l[oi].values[vi].color = null), l))}
+                  >
+                    No color
+                  </button>
+                )}
                 <button
                   type="button"
                   className="grid size-9 flex-none place-items-center rounded-full text-muted hover:bg-blush disabled:opacity-30"

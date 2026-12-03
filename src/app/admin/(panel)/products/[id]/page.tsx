@@ -23,7 +23,7 @@ export default async function EditProductPage({ params, searchParams }: PageProp
     supabase.from("products").select("id, slug, name_en, name_ar, short_en, short_ar, description_en, description_ar, status, sort").eq("id", id).maybeSingle(),
     supabase
       .from("product_options")
-      .select("id, position, name_en, name_ar, product_option_values(id, label_en, label_ar, image_path, sort)")
+      .select("id, position, name_en, name_ar, product_option_values(id, label_en, label_ar, image_path, color, sort)")
       .eq("product_id", id)
       .order("position"),
     supabase
@@ -87,7 +87,7 @@ export default async function EditProductPage({ params, searchParams }: PageProp
       <div className="grid items-start gap-5 lg:grid-cols-[1fr_300px]">
         <div className="grid min-w-0 gap-5">
           <Section title="Options" description="Ways a shopper chooses, like Flavor or Pack. Up to 3. Every combination becomes a variant.">
-            <OptionsEditor productId={product.id} options={opts.map(({ id, name_en, name_ar, values }) => ({ id, name_en, name_ar, values: values.map(({ id, label_en, label_ar }) => ({ id, label_en, label_ar })) }))} />
+            <OptionsEditor productId={product.id} options={opts.map(({ id, name_en, name_ar, values }) => ({ id, name_en, name_ar, values: values.map(({ id, label_en, label_ar, color }) => ({ id, label_en, label_ar, color })) }))} />
           </Section>
 
           <Section title="Variants and prices" description="Switch off anything you don't sell. Cost is only for your reports.">

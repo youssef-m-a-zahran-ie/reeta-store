@@ -260,7 +260,8 @@ export function Menu({ products: all, lang, initial }: { products: ShopProduct[]
                 {/* One group per option (Flavor, Pack, …). The last one shows prices. */}
                 {product.options.map((o, oi) => {
                   const last = oi === product.options.length - 1;
-                  const pictures = o.values.some((v) => v.image);
+                  const swatches = o.values.some((v) => v.color);
+                  const pictures = swatches || o.values.some((v) => v.image);
                   const name = loc(o, "name", lang);
                   return (
                     <fieldset key={o.id} className="mt-5 grid gap-2.5">
@@ -280,7 +281,9 @@ export function Menu({ products: all, lang, initial }: { products: ShopProduct[]
                               onClick={() => pick(product, o.id, val.id)}
                             >
                               {pictures &&
-                                (val.image ? (
+                                (swatches ? (
+                                  <span className="choice-ball" style={{ "--ball": val.color ?? "transparent" } as React.CSSProperties} aria-hidden="true" />
+                                ) : val.image ? (
                                   // eslint-disable-next-line @next/next/no-img-element
                                   <img src={cutoutForPath(val.image) ?? mediaUrl(val.image)!} alt="" className="choice-thumb" width={28} height={28} loading="lazy" />
                                 ) : (

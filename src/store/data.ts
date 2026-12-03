@@ -155,7 +155,7 @@ export const getSettings = cache(async (): Promise<StoreSettings> => {
 });
 
 /* ---------- Products with options (Shopify-style): Flavor × Pack, each combination priced ---------- */
-export type ShopValue = { id: string; label_en: string; label_ar: string; image: string | null };
+export type ShopValue = { id: string; label_en: string; label_ar: string; image: string | null; color: string | null };
 export type ShopOption = { id: string; position: number; name_en: string; name_ar: string; values: ShopValue[] };
 export type ShopVariant = { id: string; values: string[]; price: number; image: string | null };
 export type ShopProduct = {

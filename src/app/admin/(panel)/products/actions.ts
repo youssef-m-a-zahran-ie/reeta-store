@@ -13,6 +13,7 @@ type Slot = "value1_id" | "value2_id" | "value3_id";
 const SLOTS: Slot[] = ["value1_id", "value2_id", "value3_id"];
 const slotOf = (position: number) => SLOTS[position - 1];
 const slotPatch = (slot: Slot, value: string | null) => ({ [slot]: value }) as Partial<Record<Slot, string | null>>;
+const cleanColor = (c?: string | null) => (c && /^#[0-9a-f]{6}$/i.test(c) ? c.toLowerCase() : null);
 const SLUG_RE = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 
 function refresh(id?: string) {
@@ -141,7 +142,7 @@ export type OptionInput = {
   id?: string;
   name_en: string;
   name_ar: string;
-  values: { id?: string; label_en: string; label_ar: string }[];
+  values: { id?: string; label_en: string; label_ar: string; color?: string | null }[];
 };
 
 /**
@@ -245,13 +246,13 @@ export async function saveOptions(productId: string, input: OptionInput[]): Prom
       }
       for (const [i, v] of o.values.entries()) {
         if (v.id && before.includes(v.id)) {
-          const { error } = await supabase.from("product_option_values").update({ label_en: v.label_en, label_ar: v.label_ar, sort: i }).eq("id", v.id);
+          const { error } = await supabase.from("product_option_values").update({ label_en: v.label_en, label_ar: v.label_ar, color: cleanColor(v.color), sort: i }).eq("id", v.id);
           if (error) return fail(friendlyDbError(error));
           valueIds.push(v.id);
         } else {
           const { data, error } = await supabase
             .from("product_option_values")
-            .insert({ option_id: optionId!, label_en: v.label_en, label_ar: v.label_ar, sort: i })
+            .insert({ option_id: optionId!, label_en: v.label_en, label_ar: v.label_ar, color: cleanColor(v.color), sort: i })
             .select("id")
             .single();
           if (error || !data) return fail(friendlyDbError(error));

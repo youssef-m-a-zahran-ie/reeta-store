@@ -1567,6 +1567,7 @@ export type Database = {
       }
       product_option_values: {
         Row: {
+          color: string | null
           created_at: string
           id: string
           image_path: string | null
@@ -1577,6 +1578,7 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          color?: string | null
           created_at?: string
           id?: string
           image_path?: string | null
@@ -1586,6 +1588,7 @@ export type Database = {
           sort?: number
         }
         Update: {
+          color?: string | null
           created_at?: string
           id?: string
           image_path?: string | null
