@@ -101,7 +101,7 @@ body [dir="rtl"] {
 .mark, .mark-full, .mark-inner { mask-image: url("/brand/reeta-monogram.svg"); }
 
 /* Pattern v2: sparkles and dots. Light surfaces get plum marks at low opacity, plum surfaces get blush marks. */
-.dot-grid { background-image: url("/brand/sparkle-plum.svg"); background-size: 57px 57px; }
+.dot-grid { background-image: url("/brand/sparkle-plum.svg"); background-size: 110px 110px; }
 .dot-grid-dark { background-image: url("/brand/sparkle-blush.svg"); background-size: 99px 99px; }
 
 /* Shared admin controls */
