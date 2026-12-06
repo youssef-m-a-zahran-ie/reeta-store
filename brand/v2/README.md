@@ -50,7 +50,7 @@ Notes:
 | Arabic | **IBM Plex Sans Arabic** | Light, Regular, Medium | Free (OFL). Already self-hosted on the site |
 
 - The PDF embeds only subsets of Alga and Noah, which can't be used on the web. To use them on the site, the owner has to supply licensed web files (`.woff2`) or buy web licenses ([Alga on MyFonts](https://myfonts.com/fonts/nova-type-foundry/alga), [Noah on MyFonts](https://myfonts.com/fonts/font-fabric/noah)).
-- Until those arrive, keep fallbacks that are close in feel: Cormorant Garamond stands in for Alga, and Jost for Noah.
+- Until those arrive, keep fallbacks that are close in feel: Playfair Display stands in for Alga, and Figtree for Noah.
 - Arabic headings: v2 names a single Arabic font, so IBM Plex Sans Arabic is used for both headings and text (a heavier weight for headings). Amiri is not in v2.
 - The script "Reeta" is **artwork, not a font**. Always use the SVG; never set it in type.
 
