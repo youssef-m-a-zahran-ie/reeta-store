@@ -34,11 +34,8 @@ export function Header({ lang, freeOver }: { lang: Lang; freeOver: number | null
   return (
     <header className="sticky top-[env(safe-area-inset-top,0px)] z-40 border-b border-plum/10 bg-page/85 backdrop-blur-md">
       <div className="mx-auto flex h-[68px] max-w-[1200px] items-center gap-2 px-4 min-[430px]:gap-4 md:gap-6 md:px-6">
-        <Link href={href(lang, "/")} className="flex shrink-0 items-center gap-2 text-plum min-[380px]:gap-2.5" aria-label="Reeta">
-          <span className="mark mark-full size-[34px] min-[380px]:size-[38px]" aria-hidden="true" />
-          <span className="font-wordmark text-[19px] leading-none font-semibold tracking-[0.07em] max-[349px]:sr-only min-[380px]:text-[22px]" dir="ltr">
-            REETA
-          </span>
+        <Link href={href(lang, "/")} className="flex shrink-0 items-center text-plum" aria-label="Reeta">
+          <span className="wordmark w-[96px] min-[380px]:w-[110px]" role="img" aria-label="Reeta" />
         </Link>
 
         <nav className="ms-auto hidden items-center gap-1 md:flex" aria-label="Main">
@@ -78,13 +75,13 @@ export function Header({ lang, freeOver }: { lang: Lang; freeOver: number | null
           className={`relative size-[52px] shrink-0 rounded-full text-plum transition-colors hover:bg-blush ${full ? "cart-full" : ""}`}
         >
           <svg viewBox="0 0 52 52" className="absolute inset-0 size-full -rotate-90 overflow-visible" aria-hidden="true">
-            <circle cx="26" cy="26" r={R} fill="none" stroke="rgb(91 70 89 / .22)" strokeWidth="2" strokeDasharray="2 4" />
+            <circle cx="26" cy="26" r={R} fill="none" stroke="rgb(85 66 74 / .22)" strokeWidth="2" strokeDasharray="2 4" />
             <circle
               cx="26"
               cy="26"
               r={R}
               fill="none"
-              stroke={full ? "#d9607a" : "#5b4659"}
+              stroke={full ? "#d9607a" : "#55424a"}
               strokeWidth="3"
               strokeLinecap="round"
               strokeDasharray={C}
@@ -92,7 +89,7 @@ export function Header({ lang, freeOver }: { lang: Lang; freeOver: number | null
               className="transition-[stroke-dashoffset,stroke] duration-700 ease-[cubic-bezier(.22,1,.36,1)]"
             />
           </svg>
-          <span className={`mark mark-inner absolute inset-3 transition-colors ${full ? "text-rose" : ""}`} aria-hidden="true" />
+          <span className={`mark mark-inner absolute inset-3 transition-colors ${full ? "text-honey" : ""}`} aria-hidden="true" />
           <span
             key={bump}
             className="cart-count absolute -top-0.5 -end-1 grid h-[22px] min-w-[22px] place-items-center rounded-full bg-cocoa px-1.5 text-xs font-semibold text-cream tabular-nums"

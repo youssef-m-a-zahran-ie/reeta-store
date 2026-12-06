@@ -17,15 +17,12 @@ export function Pouch({
   const c = color ?? "#f5ead8";
   return (
     <div
-      className={`relative grid aspect-[228/312] w-full grid-rows-[auto_1fr_auto] rounded-[26px] bg-blush px-[5%] pt-[6%] pb-[4%] shadow-[0_18px_30px_-18px_rgb(58_36_32/.45)] ${className}`}
+      className={`relative grid aspect-[228/312] w-full grid-rows-[auto_1fr_auto] rounded-[26px] bg-blush px-[5%] pt-[6%] pb-[4%] shadow-[0_18px_30px_-18px_rgb(85_66_74/.45)] ${className}`}
       aria-hidden="true"
     >
-      <div className="mx-[4%] h-[3px] bg-[radial-gradient(circle,rgb(91_70_89/.45)_1px,transparent_1.4px)] bg-[length:6px_3px]" />
+      <div className="mx-[4%] h-[3px] bg-[radial-gradient(circle,rgb(85_66_74/.45)_1px,transparent_1.4px)] bg-[length:6px_3px]" />
       <div className="grid content-center justify-items-center gap-2 text-plum">
-        <span className="mark mark-full size-[28%] min-w-10" />
-        <span className="font-wordmark text-[clamp(12px,1.4vw,17px)] font-semibold tracking-[0.07em]" dir="ltr">
-          REETA
-        </span>
+        <span className="wordmark w-[58%] min-w-16" aria-hidden="true" />
       </div>
       {name && (
         <div className="grid gap-px rounded-[20px] px-[7%] py-[6%]" style={{ background: c, color: inkOn(c) }}>

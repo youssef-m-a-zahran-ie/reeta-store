@@ -77,7 +77,7 @@ export function Swatch({ color, size = 18, className = "" }: { color: string | n
         width: size,
         height: size,
         background: color ?? "transparent",
-        border: color ? "none" : "1.5px dashed rgb(91 70 89 / .35)",
+        border: color ? "none" : "1.5px dashed rgb(85 66 74 / .35)",
         boxShadow: color ? "inset -2px -3px 0 rgb(0 0 0 / .13)" : undefined,
       }}
     />
@@ -119,7 +119,7 @@ export const BRAND_COLORS: { value: string; name: string }[] = [
   { value: "#8a9a62", name: "Sage" },
   { value: "#c9955f", name: "Honey" },
   { value: "#d9607a", name: "Rose" },
-  { value: "#5b4659", name: "Plum" },
+  { value: "#55424a", name: "Plum" },
   { value: "#f2d0e3", name: "Blush" },
 ];
 

@@ -16,7 +16,7 @@ Custom e-commerce site + admin for Reeta (chocolate-coated nuts), Cairo & Giza. 
 - Fonts: Alga (main/headings), Noah (secondary/text) and IBM Plex Sans Arabic (all Arabic). Alga and Noah need licensed web files from the owner; until then, Cormorant Garamond and Jost stand in for them.
 - Logo: the script "Reeta" wordmark and the R monogram (melted chocolate). Use the SVGs and never type them out. The old circular R badge and the "REETA" caps wordmark are retired.
 - Pattern: sparkles and dots (dense 114px or sparse 199px tile), replacing the plain dots.
-- Migration status: the live site still runs v1 tokens. Move it over piece by piece and update this line when done.
+- Migration status (Dec 7): colors, wordmark/monogram, favicon/app icon/share image, sparkle pattern and Arabic font are on v2. Still to do: Alga/Noah web fonts (stand-ins now), and the bowl/pouch product photos still show the old circular logo and need re-rendering. `toffee` (#a0673f) stays as the readable text shade of burnt pumpkin for eyebrows; sage/rose/honey only for status colors and small accents.
 
 ## Rules that matter
 - Brand only (see above). Buttons are pill-shaped. Accents never for body text.

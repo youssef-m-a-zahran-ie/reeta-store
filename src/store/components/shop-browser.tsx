@@ -107,7 +107,7 @@ export function ShopBrowser({
             )}
             <label className="inline-flex cursor-pointer items-center gap-2.5 text-sm font-medium text-cocoa">
               <input type="checkbox" checked={stockOnly} onChange={(e) => setStockOnly(e.target.checked)} className="peer sr-only" />
-              <span className="relative h-6 w-11 rounded-full bg-cocoa/15 transition peer-checked:bg-plum peer-focus-visible:ring-2 peer-focus-visible:ring-rose after:absolute after:top-0.5 after:left-0.5 after:size-5 after:rounded-full after:bg-white after:shadow after:transition peer-checked:after:translate-x-5 rtl:after:right-0.5 rtl:after:left-auto rtl:peer-checked:after:-translate-x-5" />
+              <span className="relative h-6 w-11 rounded-full bg-cocoa/15 transition peer-checked:bg-plum peer-focus-visible:ring-2 peer-focus-visible:ring-plum after:absolute after:top-0.5 after:left-0.5 after:size-5 after:rounded-full after:bg-white after:shadow after:transition peer-checked:after:translate-x-5 rtl:after:right-0.5 rtl:after:left-auto rtl:peer-checked:after:-translate-x-5" />
               {t.shop.inStock}
             </label>
             <label className="ms-auto flex items-center gap-2 text-sm font-semibold text-plum">

@@ -346,7 +346,7 @@ export function CheckoutForm({ lang, paused, whatsapp }: { lang: Lang; paused: b
       </div>
 
       <aside className="grid gap-4 rounded-[28px] bg-blush p-5 md:p-7 lg:sticky lg:top-24" aria-labelledby="co-sum">
-        <div className="h-[3px] bg-[radial-gradient(circle,rgb(91_70_89/.45)_1px,transparent_1.4px)] bg-[length:6px_3px]" aria-hidden="true" />
+        <div className="h-[3px] bg-[radial-gradient(circle,rgb(85_66_74/.45)_1px,transparent_1.4px)] bg-[length:6px_3px]" aria-hidden="true" />
         <h2 id="co-sum" className={h2}>
           {c.summary}
         </h2>
@@ -355,7 +355,7 @@ export function CheckoutForm({ lang, paused, whatsapp }: { lang: Lang; paused: b
             const bad = unavailable.has(it.id);
             return (
               <li key={it.key} className={`flex items-center gap-3 rounded-2xl bg-white/60 p-2.5 ${bad ? "opacity-60" : ""}`}>
-                <span className="size-8 shrink-0 rounded-full shadow-[inset_-3px_-4px_0_rgb(0_0_0/.13)]" style={{ background: it.color ?? "#5b4659" }} aria-hidden="true" />
+                <span className="size-8 shrink-0 rounded-full shadow-[inset_-3px_-4px_0_rgb(0_0_0/.13)]" style={{ background: it.color ?? "#55424a" }} aria-hidden="true" />
                 <span className="min-w-0 flex-1">
                   <b className="block truncate font-medium text-plum">
                     {it.qty > 1 ? `${number(it.qty, lang)} × ` : ""}
@@ -479,7 +479,7 @@ export function CheckoutForm({ lang, paused, whatsapp }: { lang: Lang; paused: b
             href={waLink(whatsapp, c.waOutside(items.map((i) => `${i.qty} × ${loc(i, "name", lang)} ${loc(i, "label", lang)}`).join(lang === "ar" ? "، " : ", ")))}
             target="_blank"
             rel="noopener noreferrer"
-            className="rounded-full bg-sage px-6 py-3.5 text-center text-lg font-medium text-white hover:brightness-95"
+            className="rounded-full bg-plum px-6 py-3.5 text-center text-lg font-medium text-blush hover:bg-plum-hover"
           >
             {c.waOrder}
           </a>

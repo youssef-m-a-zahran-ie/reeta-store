@@ -10,7 +10,7 @@ export function LoginPanel({ notice }: { notice: string | null }) {
   const [mode, setMode] = useState<Mode>("signin");
 
   return (
-    <div className="card grid gap-5 p-6 shadow-[0_24px_48px_-28px_rgb(58_36_32/.45)] md:p-7">
+    <div className="card grid gap-5 p-6 shadow-[0_24px_48px_-28px_rgb(85_66_74/.45)] md:p-7">
       <div className="grid gap-1">
         <h1 className="text-2xl font-semibold">
           {mode === "signin" ? "Sign in" : mode === "setup" ? "Set up your admin account" : "Reset your password"}

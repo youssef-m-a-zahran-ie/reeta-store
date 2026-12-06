@@ -21,7 +21,7 @@ export function RichText({ text, className = "" }: { text: string; className?: s
           <ul key={`u${bi}-${out.length}`} className="grid gap-2">
             {list.map((li, i) => (
               <li key={i} className="relative ps-6">
-                <span className="absolute top-[0.62em] start-0 size-2.5 rounded-full bg-rose/80 shadow-[inset_-1px_-2px_0_rgb(0_0_0/.15)]" aria-hidden="true" />
+                <span className="absolute top-[0.62em] start-0 size-2.5 rounded-full bg-honey shadow-[inset_-1px_-2px_0_rgb(0_0_0/.15)]" aria-hidden="true" />
                 {li}
               </li>
             ))}

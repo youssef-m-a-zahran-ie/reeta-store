@@ -10,7 +10,7 @@ import { MenuSection } from "../menu/section";
 type Data = Record<string, unknown>;
 const txt = (d: Data | undefined, key: string, lang: Lang) => (d ? loc(d, key, lang) : "");
 
-const ARCH_COLORS = ["#3a2420", "#8a9a62", "#a0673f", "#d9607a", "#c9955f", "#5b4659"];
+const ARCH_COLORS = ["#3a2420", "#8a9a62", "#a0673f", "#d9607a", "#c9955f", "#55424a"];
 
 export function SectionHead({ eyebrow, title, text, action, id }: { eyebrow?: string; title: string; text?: string; action?: ReactNode; id?: string }) {
   return (
@@ -114,7 +114,7 @@ export async function HomeView({ lang }: { lang: Lang }) {
               {points.map((pt, i) => (
                 <div key={i} className="grid content-start gap-3">
                   <span
-                    className="size-12 rounded-full shadow-[inset_-5px_-6px_0_rgb(0_0_0/.13),0_8px_14px_rgb(58_36_32/.16)]"
+                    className="size-12 rounded-full shadow-[inset_-5px_-6px_0_rgb(0_0_0/.13),0_8px_14px_rgb(85_66_74/.16)]"
                     style={{ background: ["#3a2420", "#f5ead8", "#8a9a62"][i % 3] }}
                     aria-hidden="true"
                   />
@@ -186,20 +186,7 @@ export async function HomeView({ lang }: { lang: Lang }) {
           </div>
           <div className="relative z-[2] mx-auto grid max-w-3xl justify-items-center gap-5">
             <div className="grid justify-items-center gap-4 text-plum" role="img" aria-label="Reeta">
-              <div className="relative size-[172px] md:size-[240px]">
-                <span className="sway absolute inset-0">
-                  <span className="mark mark-arcA absolute inset-0" />
-                  <span className="mark mark-arcB absolute inset-0" />
-                </span>
-                <span className="mark mark-inner absolute inset-0" />
-              </div>
-              <div className="flex font-wordmark text-[50px] leading-none font-semibold tracking-[0.07em] md:text-[72px]" dir="ltr" aria-hidden="true">
-                {"REETA".split("").map((ch, i) => (
-                  <span key={i} className="rise inline-block" style={{ "--d": `${0.15 + i * 0.03}s` } as React.CSSProperties}>
-                    {ch}
-                  </span>
-                ))}
-              </div>
+              <div className="rise wordmark w-[250px] md:w-[360px]" style={{ "--d": "0.1s" } as React.CSSProperties} />
             </div>
             <h1 className="rise text-[30px] leading-[1.1] font-semibold md:text-[40px]" style={{ "--d": "0.2s" } as React.CSSProperties}>
               {txt(hero, "title", lang) || t.brandLine}

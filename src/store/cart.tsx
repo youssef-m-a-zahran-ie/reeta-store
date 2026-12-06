@@ -122,7 +122,7 @@ function fly(from: Element, to: Element, color: string, onDone: () => void) {
     background: color,
     zIndex: "60",
     pointerEvents: "none",
-    boxShadow: "inset -3px -4px 0 rgb(0 0 0 / .13), 0 6px 12px rgb(58 36 32 / .25)",
+    boxShadow: "inset -3px -4px 0 rgb(0 0 0 / .13), 0 6px 12px rgb(85 66 74 / .25)",
   });
   document.body.appendChild(d);
   const t0 = performance.now();
@@ -182,7 +182,7 @@ export function CartProvider({
       const after = next.reduce((s, i) => s + i.qty * i.price, 0);
       if (freeOver !== null && before < freeOver && after >= freeOver) setTimeout(() => toast(freeMessage), 1200);
     };
-    if (from && cartButton.current) fly(from, cartButton.current, item.color ?? "#5b4659", commit);
+    if (from && cartButton.current) fly(from, cartButton.current, item.color ?? "#55424a", commit);
     else commit();
   }, [freeOver, freeMessage, toast]);
 

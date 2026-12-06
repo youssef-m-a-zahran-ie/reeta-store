@@ -1,15 +1,9 @@
-type Variant = "full" | "inner" | "arcA" | "arcB";
-
-/** The Reeta mark, drawn from the brand PNG layers and colored with currentColor. */
-export function Mark({ variant = "full", className = "" }: { variant?: Variant; className?: string }) {
-  return <span aria-hidden="true" className={`mark mark-${variant} ${className}`} />;
+/** The Reeta R monogram (v2 vector), colored with currentColor. */
+export function Mark({ className = "" }: { variant?: string; className?: string }) {
+  return <span aria-hidden="true" className={`mark ${className}`} />;
 }
 
+/** The script wordmark (v2 vector), colored with currentColor. */
 export function Logo({ className = "" }: { className?: string }) {
-  return (
-    <span className={`inline-flex items-center gap-2.5 text-plum ${className}`}>
-      <Mark className="size-9" />
-      <span className="font-wordmark text-[21px] font-semibold leading-none tracking-[0.07em]">REETA</span>
-    </span>
-  );
+  return <span role="img" aria-label="Reeta" className={`wordmark w-28 text-plum ${className}`} />;
 }

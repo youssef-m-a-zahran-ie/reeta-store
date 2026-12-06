@@ -147,7 +147,7 @@ export function Menu({ products: all, lang, initial }: { products: ShopProduct[]
         label_en: labelsOf(product, variant, "en"),
         label_ar: labelsOf(product, variant, "ar"),
         price: variant.price,
-        color: product.color ?? "#5b4659",
+        color: product.color ?? "#55424a",
         image: cutoutForPath(path) ?? mediaUrl(path) ?? null,
       },
       qty,

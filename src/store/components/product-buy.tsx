@@ -61,13 +61,10 @@ export function ProductBuy({ product, lang }: { product: StoreProductFull; lang:
               <img src={mediaUrl(images[photo].path)!} alt={loc(images[photo], "alt", lang) || name} className="size-full object-cover" />
             ) : (
               <div className="w-[52%] pb-[7%]">
-                <div className="grid aspect-[228/312] w-full grid-rows-[auto_1fr_auto] rounded-[28px] bg-blush px-[5%] pt-[6%] pb-[4%] shadow-[0_24px_40px_-20px_rgb(58_36_32/.5)]">
-                  <div className="mx-[4%] h-[3px] bg-[radial-gradient(circle,rgb(91_70_89/.45)_1px,transparent_1.4px)] bg-[length:6px_3px]" />
+                <div className="grid aspect-[228/312] w-full grid-rows-[auto_1fr_auto] rounded-[28px] bg-blush px-[5%] pt-[6%] pb-[4%] shadow-[0_24px_40px_-20px_rgb(85_66_74/.5)]">
+                  <div className="mx-[4%] h-[3px] bg-[radial-gradient(circle,rgb(85_66_74/.45)_1px,transparent_1.4px)] bg-[length:6px_3px]" />
                   <div className="grid content-center justify-items-center gap-2 text-plum">
-                    <span className="mark mark-full size-20" aria-hidden="true" />
-                    <span className="font-wordmark text-xl font-semibold tracking-[0.07em]" dir="ltr">
-                      REETA
-                    </span>
+                    <span className="wordmark w-36" aria-hidden="true" />
                   </div>
                   <div className="grid gap-px rounded-[20px] px-[8%] py-[7%]" style={{ background: color, color: inkOn(color) }}>
                     <span className="text-xs opacity-80">{loc(product, "category_name", lang)}</span>
@@ -167,7 +164,7 @@ export function ProductBuy({ product, lang }: { product: StoreProductFull; lang:
             type="button"
             onClick={onAdd}
             disabled={!v?.available}
-            className="w-full rounded-full bg-plum px-6 py-4 text-xl font-medium text-blush shadow-[0_14px_28px_-12px_rgb(58_36_32/.6)] transition-[background,transform] hover:bg-plum-hover active:scale-[.98] disabled:cursor-not-allowed disabled:bg-plum/35 lg:shadow-none"
+            className="w-full rounded-full bg-plum px-6 py-4 text-xl font-medium text-blush shadow-[0_14px_28px_-12px_rgb(85_66_74/.6)] transition-[background,transform] hover:bg-plum-hover active:scale-[.98] disabled:cursor-not-allowed disabled:bg-plum/35 lg:shadow-none"
           >
             {v?.available ? t.product.addToPouch : t.product.unavailableSize}
           </button>

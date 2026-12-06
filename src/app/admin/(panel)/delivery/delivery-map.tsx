@@ -133,7 +133,7 @@ export function DeliverySettings({
         [store.lat, store.lng],
         [test.lat, test.lng],
       ];
-      if (!line.current) line.current = Lf.polyline(pts, { color: "#5b4659", weight: 3, dashArray: "2 8", lineCap: "round" }).addTo(m);
+      if (!line.current) line.current = Lf.polyline(pts, { color: "#55424a", weight: 3, dashArray: "2 8", lineCap: "round" }).addTo(m);
       else line.current.setLatLngs(pts);
     }
   }, [store, test]);

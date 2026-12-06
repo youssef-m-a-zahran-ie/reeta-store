@@ -27,7 +27,7 @@ export function OrbitDecor() {
               top: r.top,
               insetInlineEnd: r.end,
               "--fd": r.d,
-              boxShadow: `inset -${r.s * 0.1}px -${r.s * 0.13}px 0 rgb(0 0 0 / .14), 0 ${r.s * 0.14}px ${r.s * 0.26}px rgb(58 36 32 / .18)`,
+              boxShadow: `inset -${r.s * 0.1}px -${r.s * 0.13}px 0 rgb(0 0 0 / .14), 0 ${r.s * 0.14}px ${r.s * 0.26}px rgb(85 66 74 / .18)`,
             } as React.CSSProperties
           }
         />
@@ -46,7 +46,7 @@ export function EmptyOrbit({ text, children }: { text: string; children?: React.
         <span className="orbit-spin absolute inset-0">
           <span className="absolute -top-2.5 left-1/2 size-5 -translate-x-1/2 rounded-full bg-cocoa shadow-[inset_-2px_-3px_0_rgb(0_0_0/.15)]" />
           <span className="absolute top-1/2 -right-2 size-4 -translate-y-1/2 rounded-full bg-cream shadow-[inset_-2px_-3px_0_rgb(0_0_0/.12)]" />
-          <span className="absolute -bottom-2 left-[22%] size-3.5 rounded-full bg-rose shadow-[inset_-2px_-2px_0_rgb(0_0_0/.15)]" />
+          <span className="absolute -bottom-2 left-[22%] size-3.5 rounded-full bg-honey shadow-[inset_-2px_-2px_0_rgb(0_0_0/.15)]" />
         </span>
       </div>
       <p className="max-w-md font-display text-[22px] font-semibold text-plum md:text-[28px]">{text}</p>

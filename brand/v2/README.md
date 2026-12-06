@@ -38,7 +38,7 @@ Notes:
 - Plum is now `#55424A`. In v1 it was `#5B4659`.
 - Pearl is the v1 "cream" (`#F5EAD8`) under its new name.
 - Burnt Pumpkin is the v1 "honey" (`#C9955F`), now promoted to the accent. It replaces toffee in eyebrows.
-- Cocoa, toffee, sage and rose are not in v2. The green on page 14 is only a photo backdrop, not a brand color.
+- Cocoa now equals plum (body text is plum). Sage and rose are not in v2; the site keeps them only for status colors (errors, delivered/cancelled badges). On light backgrounds the eyebrow uses the darker `#A0673F` because `#C9955F` is too faint for small text; the mockup on page 17 does the same. The green on page 14 is only a photo backdrop, not a brand color.
 - The vectors in the PDF are exported as `#F1CFE2` / `#F4E9D7`, a color-profile drift. Use the hexes printed on page 07.
 
 ## Typography

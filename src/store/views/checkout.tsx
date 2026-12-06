@@ -53,7 +53,7 @@ export async function OrderView({ lang, id }: { lang: Lang; id: string }) {
         <div className="dot-grid grid justify-items-center gap-4 rounded-[32px] bg-blush px-6 py-10 text-center">
           {/* The seal closes the pouch. */}
           <div className="order-seal relative size-28" aria-hidden="true">
-            <span className="absolute inset-0 grid place-items-center rounded-full bg-plum text-blush shadow-[0_14px_28px_-12px_rgb(58_36_32/.6)]">
+            <span className="absolute inset-0 grid place-items-center rounded-full bg-plum text-blush shadow-[0_14px_28px_-12px_rgb(85_66_74/.6)]">
               <span className="mark mark-full size-20" />
             </span>
           </div>
@@ -143,7 +143,7 @@ export async function OrderView({ lang, id }: { lang: Lang; id: string }) {
               href={waLink(o.whatsapp_number, t.order.waText(o.number))}
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-full bg-sage px-6 py-3 font-medium text-white hover:brightness-95"
+              className="rounded-full bg-plum px-6 py-3 font-medium text-blush hover:bg-plum-hover"
             >
               {t.order.whatsapp}
             </a>

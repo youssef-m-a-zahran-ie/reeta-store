@@ -85,7 +85,7 @@ export function OptionsEditor({ productId, options }: { productId: string; optio
               <div key={v.key} className="flex items-center gap-2">
                 <span className="num w-5 text-center text-xs text-muted">{vi + 1}</span>
                 <label
-                  className={`relative grid size-9 flex-none cursor-pointer place-items-center rounded-full ${v.color ? "shadow-[inset_0_0_0_1px_rgb(58_36_32/0.2)]" : "border-[1.5px] border-dashed border-plum/30 text-[11px] text-muted"}`}
+                  className={`relative grid size-9 flex-none cursor-pointer place-items-center rounded-full ${v.color ? "shadow-[inset_0_0_0_1px_rgb(85_66_74/0.2)]" : "border-[1.5px] border-dashed border-plum/30 text-[11px] text-muted"}`}
                   style={v.color ? { background: v.color } : undefined}
                   title={v.color ? "Change the color" : "Add a color (optional)"}
                 >

@@ -87,8 +87,7 @@ export function AdminNav({ email, counts }: { email: string; counts: { orders: n
       >
         <div className="dot-grid-dark flex min-h-full flex-col gap-6 px-4 py-6 md:px-5 md:py-8">
           <Link href="/admin" className="hidden items-center gap-2.5 px-2 text-blush md:flex" aria-label="Overview">
-            <span className="mark mark-full size-9" aria-hidden="true" />
-            <span className="font-wordmark text-[21px] font-semibold tracking-[0.07em]">REETA</span>
+            <span className="wordmark w-28" role="img" aria-label="Reeta" />
           </Link>
 
           <nav className="grid gap-5" aria-label="Admin">

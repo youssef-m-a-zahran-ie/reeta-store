@@ -33,12 +33,9 @@ export function BundleBox({ bundle, className = "" }: { bundle: StoreBundle; cla
         ))}
       </div>
       <div className="absolute bottom-[152px] z-[3] h-[26px] w-[258px] rounded-[14px] bg-plum-hover transition-transform duration-500 ease-[cubic-bezier(.22,1,.36,1)] group-hover:-translate-y-14 group-hover:-rotate-6 group-focus-within:-translate-y-14 group-focus-within:-rotate-6" />
-      <div className="relative z-[2] grid h-[164px] w-[244px] place-items-center rounded-[24px] bg-plum bg-[radial-gradient(circle,rgb(242_208_227/.16)_1.2px,transparent_1.6px)] bg-[length:17px_17px] text-blush shadow-[0_22px_34px_-20px_rgb(58_36_32/.6)]">
+      <div className="relative z-[2] grid h-[164px] w-[244px] place-items-center rounded-[24px] bg-plum bg-[radial-gradient(circle,rgb(242_208_227/.16)_1.2px,transparent_1.6px)] bg-[length:17px_17px] text-blush shadow-[0_22px_34px_-20px_rgb(85_66_74/.6)]">
         <div className="grid justify-items-center gap-1.5">
-          <span className="mark mark-full size-12" />
-          <span className="font-wordmark text-sm font-semibold tracking-[0.07em]" dir="ltr">
-            REETA
-          </span>
+          <span className="wordmark w-24" aria-hidden="true" />
         </div>
       </div>
     </div>
@@ -82,7 +79,7 @@ export function BundleCard({ bundle, lang, headingLevel = "h3" }: { bundle: Stor
             ))}
           </ul>
         </div>
-        {save > 0 && <span className="rounded-full bg-rose px-3.5 py-1 text-[15px] font-semibold text-white">{t.bundles.save(money(save, lang))}</span>}
+        {save > 0 && <span className="rounded-full bg-honey px-3.5 py-1 text-[15px] font-semibold text-plum">{t.bundles.save(money(save, lang))}</span>}
         <div className="flex flex-wrap items-baseline gap-3">
           <span className="text-[28px] leading-none font-medium text-plum tabular-nums">{money(bundle.price, lang)}</span>
           {save > 0 && bundle.separate_price !== null && (
@@ -105,7 +102,7 @@ export function BundleCard({ bundle, lang, headingLevel = "h3" }: { bundle: Stor
                 label_en: null,
                 label_ar: null,
                 price: bundle.price,
-                color: "#5b4659",
+                color: "#55424a",
                 image: bundle.images[0]?.path ?? null,
               },
               1,

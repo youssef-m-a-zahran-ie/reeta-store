@@ -42,7 +42,7 @@ export function DailySalesChart({ data, height = 220 }: { data: { d: string; sal
       <svg viewBox={`0 0 ${W} ${height}`} className="h-auto w-full" role="img" aria-label="Sales per day" onMouseLeave={() => setHover(null)}>
         {ticks.map((t) => (
           <g key={t}>
-            <line x1={padL} x2={W - 8} y1={y(t)} y2={y(t)} stroke="rgb(91 70 89 / .12)" strokeWidth="1" />
+            <line x1={padL} x2={W - 8} y1={y(t)} y2={y(t)} stroke="rgb(85 66 74 / .12)" strokeWidth="1" />
             <text x={padL - 8} y={y(t) + 4} textAnchor="end" className="fill-cocoa/55 text-[11px]" style={{ fontVariantNumeric: "tabular-nums" }}>
               {egpShort(t)}
             </text>
@@ -80,7 +80,7 @@ export function DailySalesChart({ data, height = 220 }: { data: { d: string; sal
             </g>
           );
         })}
-        <line x1={padL} x2={W - 8} y1={10 + plotH} y2={10 + plotH} stroke="rgb(91 70 89 / .3)" strokeWidth="1" />
+        <line x1={padL} x2={W - 8} y1={10 + plotH} y2={10 + plotH} stroke="rgb(85 66 74 / .3)" strokeWidth="1" />
       </svg>
       {h && hover !== null && (
         <div

@@ -41,10 +41,10 @@ export function niceTicks(max: number, min = 0): { lo: number; hi: number; ticks
 /** Brand data colors, validated for color-vision differences (scripts/validate_palette.js, light surface #fff).
  *  Single series use the brand plum itself; categories take these in order and fold the rest into "Other". */
 export const SERIES = {
-  main: "#5b4659",
-  compare: "rgb(91 70 89 / .38)",
+  main: "#55424a",
+  compare: "rgb(85 66 74 / .38)",
   cat: ["#7e387b", "#cf5973", "#91ab47", "#b06f35"],
   other: "#a99da6",
-  grid: "rgb(91 70 89 / .12)",
-  axis: "rgb(91 70 89 / .3)",
+  grid: "rgb(85 66 74 / .12)",
+  axis: "rgb(85 66 74 / .3)",
 } as const;

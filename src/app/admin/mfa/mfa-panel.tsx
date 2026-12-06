@@ -46,7 +46,7 @@ function SignOutLink() {
 /** The account already has 2FA: just ask for the code. */
 export function VerifyPanel({ factorId }: { factorId: string }) {
   return (
-    <div className="card grid gap-5 p-6 shadow-[0_24px_48px_-28px_rgb(58_36_32/.45)] md:p-7">
+    <div className="card grid gap-5 p-6 shadow-[0_24px_48px_-28px_rgb(85_66_74/.45)] md:p-7">
       <div className="grid gap-1">
         <h1 className="text-2xl font-semibold">Enter your code</h1>
         <p className="text-sm text-muted">Open your authenticator app and type the 6-digit code for Reeta Admin.</p>
@@ -73,7 +73,7 @@ export function EnrollPanel() {
   }
 
   return (
-    <div className="card grid gap-5 p-6 shadow-[0_24px_48px_-28px_rgb(58_36_32/.45)] md:p-7">
+    <div className="card grid gap-5 p-6 shadow-[0_24px_48px_-28px_rgb(85_66_74/.45)] md:p-7">
       <div className="grid gap-1">
         <h1 className="text-2xl font-semibold">Turn on 2-step sign in</h1>
         <p className="text-sm text-muted">

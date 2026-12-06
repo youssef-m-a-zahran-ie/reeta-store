@@ -12,7 +12,7 @@ export function WhatsAppFloat({ lang, number }: { lang: Lang; number: string }) 
       target="_blank"
       rel="noopener noreferrer"
       aria-label={dict[lang].whatsappFloat}
-      className="wa-float fixed end-4 bottom-[calc(84px+env(safe-area-inset-bottom,0px))] z-30 grid size-14 place-items-center rounded-full bg-sage text-white shadow-[0_10px_24px_-8px_rgb(58_36_32/.5)] transition-transform hover:scale-105 md:bottom-6"
+      className="wa-float fixed end-4 bottom-[calc(84px+env(safe-area-inset-bottom,0px))] z-30 grid size-14 place-items-center rounded-full bg-plum text-blush shadow-[0_10px_24px_-8px_rgb(85_66_74/.5)] transition-transform hover:scale-105 md:bottom-6"
     >
       <WhatsAppIcon className="size-7" />
     </a>

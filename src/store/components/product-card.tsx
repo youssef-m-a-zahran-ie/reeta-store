@@ -81,12 +81,9 @@ export function ProductCard({ product, lang, categoryName }: { product: StorePro
               />
             ) : (
               <div className="w-[72%] pb-[6%]">
-                <div className="mx-auto aspect-[228/312] w-full rounded-[26px] bg-blush shadow-[0_18px_30px_-18px_rgb(58_36_32/.45)]">
+                <div className="mx-auto aspect-[228/312] w-full rounded-[26px] bg-blush shadow-[0_18px_30px_-18px_rgb(85_66_74/.45)]">
                   <div className="grid h-full content-center justify-items-center gap-2 pb-[30%] text-plum">
-                    <span className="mark mark-full size-14" />
-                    <span className="font-wordmark text-base font-semibold tracking-[0.07em]" dir="ltr">
-                      REETA
-                    </span>
+                    <span className="wordmark w-28" aria-hidden="true" />
                   </div>
                 </div>
               </div>
@@ -107,7 +104,7 @@ export function ProductCard({ product, lang, categoryName }: { product: StorePro
         ref={bandRef}
         data-band=""
         data-color={color}
-        className="relative -mt-14 mx-3 grid min-h-[84px] content-center gap-px overflow-hidden rounded-[20px] px-4 py-3 shadow-[0_10px_24px_-14px_rgb(58_36_32/.5)]"
+        className="relative -mt-14 mx-3 grid min-h-[84px] content-center gap-px overflow-hidden rounded-[20px] px-4 py-3 shadow-[0_10px_24px_-14px_rgb(85_66_74/.5)]"
         style={{ background: color, color: ink }}
       >
         {categoryName && <span className="text-xs opacity-80">{categoryName}</span>}

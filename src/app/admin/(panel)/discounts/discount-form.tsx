@@ -85,14 +85,14 @@ export function DiscountForm({ d, products, submitLabel }: { d?: D; products: { 
           {type !== "free_shipping" && (
             <div className="grid gap-2 rounded-2xl border border-line p-4">
               <label className="inline-flex items-center gap-2 text-sm font-semibold text-plum">
-                <input type="checkbox" checked={restrict} onChange={(e) => setRestrict(e.target.checked)} className="size-4 accent-[#5b4659]" />
+                <input type="checkbox" checked={restrict} onChange={(e) => setRestrict(e.target.checked)} className="size-4 accent-[#55424a]" />
                 Only for some products
               </label>
               {restrict && (
                 <div className="grid gap-1.5 sm:grid-cols-2 lg:grid-cols-3">
                   {products.map((p) => (
                     <label key={p.id} className="inline-flex items-center gap-2 text-sm">
-                      <input type="checkbox" name="product_ids" value={p.id} defaultChecked={d?.product_ids?.includes(p.id)} className="size-4 accent-[#5b4659]" />
+                      <input type="checkbox" name="product_ids" value={p.id} defaultChecked={d?.product_ids?.includes(p.id)} className="size-4 accent-[#55424a]" />
                       {p.name}
                     </label>
                   ))}

@@ -42,10 +42,10 @@ export function CartDrawer({ lang, freeOver, paused, pausedMessage }: { lang: La
         aria-modal="true"
         aria-labelledby="cart-title"
         inert={!open}
-        className={`fixed top-0 bottom-0 z-50 grid w-[min(440px,100%)] grid-rows-[auto_auto_1fr_auto] bg-blush pt-[env(safe-area-inset-top,0px)] shadow-[0_0_40px_-10px_rgb(58_36_32/.4)] transition-transform duration-500 ease-[cubic-bezier(.22,1,.36,1)] ${side} ${open ? "translate-x-0" : hidden}`}
+        className={`fixed top-0 bottom-0 z-50 grid w-[min(440px,100%)] grid-rows-[auto_auto_1fr_auto] bg-blush pt-[env(safe-area-inset-top,0px)] shadow-[0_0_40px_-10px_rgb(85_66_74/.4)] transition-transform duration-500 ease-[cubic-bezier(.22,1,.36,1)] ${side} ${open ? "translate-x-0" : hidden}`}
       >
         <div className="grid gap-3.5 px-5 pt-4 pb-1.5">
-          <div className="h-[3px] bg-[radial-gradient(circle,rgb(91_70_89/.45)_1px,transparent_1.4px)] bg-[length:6px_3px]" aria-hidden="true" />
+          <div className="h-[3px] bg-[radial-gradient(circle,rgb(85_66_74/.45)_1px,transparent_1.4px)] bg-[length:6px_3px]" aria-hidden="true" />
           <div className="flex items-center justify-between">
             <h2 id="cart-title" className="text-[28px] font-semibold">
               {t.cart.title}
@@ -67,7 +67,7 @@ export function CartDrawer({ lang, freeOver, paused, pausedMessage }: { lang: La
             <span>{k >= 1 ? t.cart.free : t.cart.toFree(money(freeOver - subtotal, lang))}</span>
             <div className="relative h-2.5 rounded-full bg-plum/15">
               <div
-                className={`absolute inset-y-0 start-0 rounded-full transition-[width,background] duration-700 ${k >= 1 ? "bg-rose" : "bg-plum"}`}
+                className={`absolute inset-y-0 start-0 rounded-full transition-[width,background] duration-700 ${k >= 1 ? "bg-honey" : "bg-plum"}`}
                 style={{ width: `${k * 100}%` }}
               />
             </div>
@@ -110,7 +110,7 @@ export function CartDrawer({ lang, freeOver, paused, pausedMessage }: { lang: La
                         }}
                       />
                     ) : (
-                      <i className="block h-[18px] rounded-md" style={{ background: it.color ?? "#5b4659" }} />
+                      <i className="block h-[18px] rounded-md" style={{ background: it.color ?? "#55424a" }} />
                     )}
                   </div>
                   <div className="min-w-0">

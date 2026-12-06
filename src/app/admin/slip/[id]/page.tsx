@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { requireAdmin } from "@/lib/admin/guard";
-import { Mark } from "@/components/brand/mark";
 import { PrintButton } from "./print-button";
 
 export const metadata: Metadata = { title: "Packing slip" };
@@ -75,10 +74,7 @@ export default async function SlipPage({ params }: PageProps<"/admin/slip/[id]">
       <article lang={lang} dir={lang === "ar" ? "rtl" : "ltr"} className="mx-auto grid max-w-[148mm] gap-5 bg-white p-7 shadow-sm print:max-w-none print:p-0 print:shadow-none">
         <header className="flex items-center justify-between gap-4 border-b-2 border-plum pb-4">
           <span className="flex items-center gap-2.5 text-plum">
-            <Mark className="size-11" />
-            <span className="font-wordmark text-2xl font-semibold tracking-[0.07em]" dir="ltr">
-              REETA
-            </span>
+            <span className="wordmark w-32" role="img" aria-label="Reeta" />
           </span>
           <span className="grid text-end">
             <span className="text-2xl font-medium text-plum">

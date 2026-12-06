@@ -48,10 +48,7 @@ export async function StoreShell({ lang, children }: { lang: Lang; children: Rea
         <div className="mx-auto grid max-w-[1200px] gap-10 px-4 py-14 md:grid-cols-[1.4fr_1fr_1fr_1fr] md:px-6">
           <div className="grid content-start gap-3">
             <Link href={href(lang, "/")} className="flex items-center gap-2.5" aria-label="Reeta">
-              <span className="mark mark-full size-11" aria-hidden="true" />
-              <span className="font-wordmark text-2xl font-semibold tracking-[0.07em]" dir="ltr">
-                REETA
-              </span>
+              <span className="wordmark w-40" role="img" aria-label="Reeta" />
             </Link>
             <p className="max-w-xs text-blush/80">{t.brandLine}</p>
           </div>

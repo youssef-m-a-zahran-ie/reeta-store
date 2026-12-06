@@ -142,7 +142,7 @@ export async function ContactView({ lang }: { lang: Lang }) {
     settings.whatsapp_number && { label: t.contact.whatsapp, value: settings.whatsapp_number, url: waLink(settings.whatsapp_number), color: "#8a9a62" },
     settings.instagram_url && { label: t.contact.instagram, value: "", url: settings.instagram_url, color: "#d9607a" },
     settings.tiktok_url && { label: t.contact.tiktok, value: handle(settings.tiktok_url), url: settings.tiktok_url, color: "#3a2420" },
-    settings.facebook_url && { label: t.contact.facebook, value: handle(settings.facebook_url), url: settings.facebook_url, color: "#5b4659" },
+    settings.facebook_url && { label: t.contact.facebook, value: handle(settings.facebook_url), url: settings.facebook_url, color: "#55424a" },
   ].filter(Boolean) as { label: string; value: string; url: string; color: string }[];
 
   return (
