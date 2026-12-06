@@ -304,8 +304,10 @@ export function Menu({ products: all, lang, initial }: { products: ShopProduct[]
               </div>
 
               {/* Footer: how many + add */}
-              <div className="flex items-center gap-2.5 border-t border-line bg-page px-4 pt-3 pb-[calc(12px+env(safe-area-inset-bottom,0px))] md:rounded-b-[24px] md:border-0 md:bg-transparent md:pb-4">
-                <div className="flex h-[52px] flex-none items-center rounded-full border-[1.5px] border-cocoa/15 bg-[#fffaf2]" role="group" aria-label={t.qty}>
+              <div className="flex items-end gap-2.5 border-t border-line bg-page px-4 pt-3 pb-[calc(12px+env(safe-area-inset-bottom,0px))] md:rounded-b-[24px] md:border-0 md:bg-transparent md:pb-4">
+                <div className="grid flex-none gap-1.5">
+                <span className="eyebrow px-1">{t.qty}</span>
+                <div className="flex h-[52px] items-center rounded-full border-[1.5px] border-cocoa/15 bg-[#fffaf2]" role="group" aria-label={t.qty}>
                   <button type="button" className="grid h-full w-11 place-items-center rounded-full text-xl text-cocoa disabled:opacity-30" onClick={() => setQty((q) => Math.max(1, q - 1))} disabled={qty <= 1} aria-label={t.less}>
                     −
                   </button>
@@ -315,6 +317,7 @@ export function Menu({ products: all, lang, initial }: { products: ShopProduct[]
                   <button type="button" className="grid h-full w-11 place-items-center rounded-full text-xl text-cocoa disabled:opacity-30" onClick={() => setQty((q) => Math.min(20, q + 1))} disabled={qty >= 20} aria-label={t.more}>
                     +
                   </button>
+                </div>
                 </div>
                 <button
                   ref={addBtn}

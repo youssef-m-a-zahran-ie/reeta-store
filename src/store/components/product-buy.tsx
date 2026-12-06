@@ -132,7 +132,9 @@ export function ProductBuy({ product, lang }: { product: StoreProductFull; lang:
           </div>
         )}
 
-        <div className="flex flex-wrap items-center gap-4">
+        <div className="flex flex-wrap items-end gap-4">
+          <div className="grid gap-2">
+          <span className="text-sm font-semibold text-plum">{t.product.qty}</span>
           <div className="flex items-center gap-1 rounded-full border-2 border-plum/15 bg-white/70 p-1" role="group" aria-label={t.product.qty}>
             <button
               type="button"
@@ -153,6 +155,7 @@ export function ProductBuy({ product, lang }: { product: StoreProductFull; lang:
             >
               +
             </button>
+          </div>
           </div>
           <span className="text-[32px] leading-none font-medium text-plum tabular-nums">{v ? money(price, lang) : ""}</span>
         </div>
