@@ -200,7 +200,7 @@ export function Menu({ products: all, lang, initial }: { products: ShopProduct[]
                   </span>
                 )}
                 <span className="plate" data-plate={p.slug}>
-                  {cut ? <PlateStage src={cut} scale={1} /> : <PlatePhoto src={mediaUrl(path)} slug={p.slug} />}
+                  {cut ? <PlateStage src={cut} /> : <PlatePhoto src={mediaUrl(path)} slug={p.slug} />}
                 </span>
                 <span className="eyebrow text-cocoa">{loc(p, "name", lang)}</span>
                 <span className="text-[14px] text-cocoa/70 tabular-nums">{t.from(money(fromPrice(p), lang))}</span>
@@ -239,7 +239,7 @@ export function Menu({ products: all, lang, initial }: { products: ShopProduct[]
                 <div className="flex items-center gap-4 md:grid md:justify-items-center md:gap-2 md:text-center">
                   <div className="relative grid size-[124px] flex-none place-items-center md:size-[200px]">
                     {headCut ? (
-                      <PlateStage src={headCut} scale={1} fadeKey={headCut} />
+                      <PlateStage src={headCut} count={packCount(product, sel)} fadeKey={headCut} />
                     ) : (
                       <PlatePhoto key={headPath ?? ""} src={mediaUrl(headPath)} slug={product.slug} fade />
                     )}
@@ -359,19 +359,52 @@ export function Menu({ products: all, lang, initial }: { products: ShopProduct[]
   );
 }
 
+/** Where each bowl sits for a pack of 1, 3 or 6: x/y in % of a bowl's own size, s = scale, back = drawn first. */
+const PACK_LAYOUT: Record<1 | 3 | 6, { x: number; y: number; s: number }[]> = {
+  1: [{ x: 0, y: 0, s: 1 }],
+  3: [
+    { x: -24, y: -10, s: 0.6 },
+    { x: 24, y: -10, s: 0.6 },
+    { x: 0, y: 7, s: 0.82 },
+  ],
+  6: [
+    { x: -25, y: -27, s: 0.44 },
+    { x: 0, y: -27, s: 0.44 },
+    { x: 25, y: -27, s: 0.44 },
+    { x: -25, y: 11, s: 0.48 },
+    { x: 0, y: 11, s: 0.48 },
+    { x: 25, y: 11, s: 0.48 },
+  ],
+};
+/** "3 pouches" -> 3. Any option value that reads like "<n> pouch(es)" sets how many plates are drawn. */
+function packCount(p: ShopProduct, sel: Sel): 1 | 3 | 6 {
+  for (const o of p.options) {
+    const label = o.values.find((x) => x.id === sel[o.id])?.label_en ?? "";
+    const m = /^(\d+)\s*pouch/i.exec(label);
+    if (m) return Number(m[1]) >= 6 ? 6 : Number(m[1]) >= 3 ? 3 : 1;
+  }
+  return 1;
+}
+
 /**
- * A cut-out plate on its own backdrop: the backdrop keeps the medium size, the bowl scales inside it
- * (and spills over for the large size). A soft shadow under the bowl scales with it.
+ * A cut-out plate on its own backdrop. The backdrop stays put; the pack size decides how many bowls
+ * stand on it: one, a front bowl with two smaller ones behind it, or two rows of three.
  */
-function PlateStage({ src, scale, fadeKey }: { src: string; scale: number; fadeKey?: string }) {
+function PlateStage({ src, count = 1, fadeKey }: { src: string; count?: 1 | 3 | 6; fadeKey?: string }) {
   return (
     <span className="plate-stage" aria-hidden="true">
       <span className="plate-back" />
-      <span className="plate-bowl" style={{ transform: `scale(${scale})` }}>
-        <span className="plate-shadow" />
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img key={fadeKey} src={src} alt="" width={800} height={800} decoding="async" draggable={false} className={`plate-cut ${fadeKey ? "fade-in" : ""}`} />
-      </span>
+      {PACK_LAYOUT[count].map((b, i) => (
+        <span
+          key={`${count}-${i}`}
+          className="plate-bowl"
+          style={{ "--x": `${b.x}%`, "--y": `${b.y}%`, "--s": b.s, "--d": `${i * 45}ms` } as React.CSSProperties}
+        >
+          <span className="plate-shadow" />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img key={fadeKey} src={src} alt="" width={800} height={800} decoding="async" draggable={false} className={`plate-cut ${fadeKey ? "fade-in" : ""}`} />
+        </span>
+      ))}
     </span>
   );
 }
