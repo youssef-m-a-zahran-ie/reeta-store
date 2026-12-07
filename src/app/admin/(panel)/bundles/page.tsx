@@ -21,7 +21,7 @@ export default async function BundlesPage({ searchParams }: PageProps<"/admin/bu
       <PageHeader
         eyebrow="Products"
         title="Bundles"
-        description="Ready-made boxes at one price. The store shows how much the customer saves compared with buying each pouch."
+        description="Ready-made boxes at one price. The store shows how much the customer saves compared with buying each jar."
         actions={
           <Link href="/admin/bundles/new" className="btn btn-primary">
             New box
@@ -38,7 +38,7 @@ export default async function BundlesPage({ searchParams }: PageProps<"/admin/bu
             </Link>
           }
         >
-          A box mixes a few pouches at a better price, like 250 g White Cashew + 250 g Dark Almond.
+          A box mixes a few jars at a better price, like 145 g White Choco Cashew + 145 g Dark Choco Almond.
         </EmptyState>
       ) : (
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -57,7 +57,7 @@ export default async function BundlesPage({ searchParams }: PageProps<"/admin/bu
                 <div className="flex items-start justify-between gap-2">
                   <span className="grid">
                     <span className="font-semibold text-plum">{b.name_en}</span>
-                    <span className="text-sm text-muted">{(b.bundle_items ?? []).reduce((s, i) => s + i.qty, 0)} pouches</span>
+                    <span className="text-sm text-muted">{(b.bundle_items ?? []).reduce((s, i) => s + i.qty, 0)} jars</span>
                   </span>
                   <StatusChip status={b.status} />
                 </div>

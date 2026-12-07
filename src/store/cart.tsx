@@ -20,7 +20,7 @@ export type CartItem = {
 };
 
 /* ---------- a tiny external store backed by localStorage ---------- */
-const KEY = "reeta-cart-v1";
+const KEY = "reeta-cart-v2";
 const EMPTY: CartItem[] = [];
 let items: CartItem[] = EMPTY;
 let loaded = false;

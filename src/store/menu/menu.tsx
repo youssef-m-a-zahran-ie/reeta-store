@@ -30,7 +30,7 @@ const labelsOf = (p: ShopProduct, v: ShopVariant, l: Lang) =>
 
 /**
  * The whole shop on one page: one plate per product. Tapping a plate opens a bottom sheet (phones)
- * or fills the side panel (laptop) with the product's options (e.g. Flavor, Pack), then Add.
+ * or fills the side panel (laptop) with the product's options (e.g. Flavor, Size), then Add.
  */
 export function Menu({ products: all, lang, initial }: { products: ShopProduct[]; lang: Lang; initial?: string }) {
   const t = dict[lang].menu;
@@ -64,7 +64,7 @@ export function Menu({ products: all, lang, initial }: { products: ShopProduct[]
   const lastPlate = useRef<HTMLButtonElement | null>(null);
   const sheetOpen = !wide && product !== null;
 
-  /** A plate opens on its first variant (e.g. Original · 1 pouch): one tap to add. */
+  /** A plate opens on its first variant (e.g. Original · 70 g): one tap to add. */
   function preselect(p: ShopProduct) {
     setSel(selOf(p, p.variants[0]));
     setQty(1);
@@ -239,7 +239,7 @@ export function Menu({ products: all, lang, initial }: { products: ShopProduct[]
                 <div className="flex items-center gap-4 md:grid md:justify-items-center md:gap-2 md:text-center">
                   <div className="relative grid size-[124px] flex-none place-items-center md:size-[200px]">
                     {headCut ? (
-                      <PlateStage src={headCut} count={packCount(product, sel)} fadeKey={headCut} />
+                      <PlateStage src={headCut} scale={bowlScale(product, sel)} fadeKey={headCut} />
                     ) : (
                       <PlatePhoto key={headPath ?? ""} src={mediaUrl(headPath)} slug={product.slug} fade />
                     )}
@@ -257,18 +257,18 @@ export function Menu({ products: all, lang, initial }: { products: ShopProduct[]
                   </button>
                 </div>
 
-                {/* One group per option (Flavor, Pack, …). The last one shows prices. */}
+                {/* One group per option (Flavor, Size, …). The last one shows prices. Values nothing is sold in are left out. */}
                 {product.options.map((o, oi) => {
                   const last = oi === product.options.length - 1;
                   const swatches = o.values.some((v) => v.color);
                   const pictures = swatches || o.values.some((v) => v.image);
                   const name = loc(o, "name", lang);
+                  const values = o.values.filter((val) => product.variants.some((v) => v.values.includes(val.id)));
                   return (
                     <fieldset key={o.id} className="mt-5 grid gap-2.5">
                       <legend className="eyebrow mb-2.5">{name}</legend>
-                      <div className={`grid gap-2 ${pictures ? "grid-cols-2" : "grid-cols-3"}`} role="radiogroup" aria-label={name}>
-                        {o.values.map((val) => {
-                          const exists = product.variants.some((v) => v.values.includes(val.id));
+                      <div className={`grid gap-2 ${pictures || values.length === 2 ? "grid-cols-2" : "grid-cols-3"}`} role="radiogroup" aria-label={name}>
+                        {values.map((val) => {
                           const price = last ? variantFor(product, { ...sel, [o.id]: val.id })?.price : undefined;
                           return (
                             <button
@@ -276,7 +276,6 @@ export function Menu({ products: all, lang, initial }: { products: ShopProduct[]
                               type="button"
                               role="radio"
                               aria-checked={sel[o.id] === val.id}
-                              disabled={!exists}
                               className={pictures ? "choice" : "choice choice-size"}
                               onClick={() => pick(product, o.id, val.id)}
                             >
@@ -304,10 +303,8 @@ export function Menu({ products: all, lang, initial }: { products: ShopProduct[]
               </div>
 
               {/* Footer: how many + add */}
-              <div className="flex items-end gap-2.5 border-t border-line bg-page px-4 pt-3 pb-[calc(12px+env(safe-area-inset-bottom,0px))] md:rounded-b-[24px] md:border-0 md:bg-transparent md:pb-4">
-                <div className="grid flex-none gap-1.5">
-                <span className="eyebrow px-1">{t.qty}</span>
-                <div className="flex h-[52px] items-center rounded-full border-[1.5px] border-cocoa/15 bg-[#fffaf2]" role="group" aria-label={t.qty}>
+              <div className="flex items-center gap-2.5 border-t border-line bg-page px-4 pt-3 pb-[calc(12px+env(safe-area-inset-bottom,0px))] md:rounded-b-[24px] md:border-0 md:bg-transparent md:pb-4">
+                <div className="flex h-[52px] flex-none items-center rounded-full border-[1.5px] border-cocoa/15 bg-[#fffaf2]" role="group" aria-label={t.qty}>
                   <button type="button" className="grid h-full w-11 place-items-center rounded-full text-xl text-cocoa disabled:opacity-30" onClick={() => setQty((q) => Math.max(1, q - 1))} disabled={qty <= 1} aria-label={t.less}>
                     −
                   </button>
@@ -317,7 +314,6 @@ export function Menu({ products: all, lang, initial }: { products: ShopProduct[]
                   <button type="button" className="grid h-full w-11 place-items-center rounded-full text-xl text-cocoa disabled:opacity-30" onClick={() => setQty((q) => Math.min(20, q + 1))} disabled={qty >= 20} aria-label={t.more}>
                     +
                   </button>
-                </div>
                 </div>
                 <button
                   ref={addBtn}
@@ -362,52 +358,33 @@ export function Menu({ products: all, lang, initial }: { products: ShopProduct[]
   );
 }
 
-/** Where each bowl sits for a pack of 1, 3 or 6: x/y in % of a bowl's own size, s = scale, back = drawn first. */
-const PACK_LAYOUT: Record<1 | 3 | 6, { x: number; y: number; s: number }[]> = {
-  1: [{ x: 0, y: 0, s: 1 }],
-  3: [
-    { x: -24, y: -10, s: 0.6 },
-    { x: 24, y: -10, s: 0.6 },
-    { x: 0, y: 7, s: 0.82 },
-  ],
-  6: [
-    { x: -25, y: -27, s: 0.44 },
-    { x: 0, y: -27, s: 0.44 },
-    { x: 25, y: -27, s: 0.44 },
-    { x: -25, y: 11, s: 0.48 },
-    { x: 0, y: 11, s: 0.48 },
-    { x: 25, y: 11, s: 0.48 },
-  ],
+/** How far the bowl grows for the larger jar (it spills well over its backdrop). */
+const BIG_BOWL = 1.45;
+const gramsOf = (label: string) => {
+  const g = /^(\d+)\s*g\b/i.exec(label);
+  return g ? Number(g[1]) : null;
 };
-/** "3 pouches" -> 3. Any option value that reads like "<n> pouch(es)" sets how many plates are drawn. */
-function packCount(p: ShopProduct, sel: Sel): 1 | 3 | 6 {
+/** 1 for the small size (inside the frame), BIG_BOWL when the chosen weight is the product's largest. */
+function bowlScale(p: ShopProduct, sel: Sel) {
   for (const o of p.options) {
-    const label = o.values.find((x) => x.id === sel[o.id])?.label_en ?? "";
-    const m = /^(\d+)\s*pouch/i.exec(label);
-    if (m) return Number(m[1]) >= 6 ? 6 : Number(m[1]) >= 3 ? 3 : 1;
+    const weights = o.values.filter((v) => p.variants.some((x) => x.values.includes(v.id))).map((v) => gramsOf(v.label_en));
+    const chosen = gramsOf(o.values.find((x) => x.id === sel[o.id])?.label_en ?? "");
+    const all = weights.filter((w): w is number => w !== null);
+    if (chosen !== null && all.length > 1) return chosen === Math.max(...all) ? BIG_BOWL : 1;
   }
   return 1;
 }
 
-/**
- * A cut-out plate on its own backdrop. The backdrop stays put; the pack size decides how many bowls
- * stand on it: one, a front bowl with two smaller ones behind it, or two rows of three.
- */
-function PlateStage({ src, count = 1, fadeKey }: { src: string; count?: 1 | 3 | 6; fadeKey?: string }) {
+/** A cut-out plate on its own backdrop. The backdrop stays put; only the bowl grows and shrinks with the size. */
+function PlateStage({ src, scale = 1, fadeKey }: { src: string; scale?: number; fadeKey?: string }) {
   return (
     <span className="plate-stage" aria-hidden="true">
       <span className="plate-back" />
-      {PACK_LAYOUT[count].map((b, i) => (
-        <span
-          key={`${count}-${i}`}
-          className="plate-bowl"
-          style={{ "--x": `${b.x}%`, "--y": `${b.y}%`, "--s": b.s, "--d": `${i * 45}ms` } as React.CSSProperties}
-        >
-          <span className="plate-shadow" />
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img key={fadeKey} src={src} alt="" width={800} height={800} decoding="async" draggable={false} className={`plate-cut ${fadeKey ? "fade-in" : ""}`} />
-        </span>
-      ))}
+      <span className="plate-bowl" style={{ "--s": scale } as React.CSSProperties}>
+        <span className="plate-shadow" />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img key={fadeKey} src={src} alt="" width={800} height={800} decoding="async" draggable={false} className={`plate-cut ${fadeKey ? "fade-in" : ""}`} />
+      </span>
     </span>
   );
 }

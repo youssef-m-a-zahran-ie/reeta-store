@@ -22,7 +22,7 @@ let sending = false;
 /** What's in the cart right now (value and number of pouches), read from the cart's own storage. */
 function cartSnapshot() {
   try {
-    const items = JSON.parse(window.localStorage.getItem("reeta-cart-v1") ?? "[]") as { price?: number; qty?: number }[];
+    const items = JSON.parse(window.localStorage.getItem("reeta-cart-v2") ?? "[]") as { price?: number; qty?: number }[];
     if (!Array.isArray(items)) return null;
     let v = 0;
     let i = 0;

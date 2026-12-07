@@ -271,7 +271,7 @@ export function LiveView({ data }: { data: Live }) {
                       <span className="num">{since(v.since, data.now)} on site · {v.pages} {v.pages === 1 ? "page" : "pages"}</span>
                       <span>From {v.source}</span>
                     </div>
-                    {v.cart_items > 0 && <div className="num font-medium text-plum">Cart: {v.cart_items} {v.cart_items === 1 ? "pouch" : "pouches"} · {money(v.cart_value)}</div>}
+                    {v.cart_items > 0 && <div className="num font-medium text-plum">Cart: {v.cart_items} {v.cart_items === 1 ? "jar" : "jars"} · {money(v.cart_value)}</div>}
                   </li>
                 ))}
               </ul>
@@ -285,7 +285,7 @@ export function LiveView({ data }: { data: Live }) {
                   <li key={c.id} className={`flex flex-wrap items-center justify-between gap-2 rounded-lg px-2 py-2 ${i % 2 ? "" : "bg-cream/60"}`}>
                     <span className="min-w-0">
                       <span className="num font-medium">{money(c.value)}</span>
-                      <span className="text-muted"> · {c.items} {c.items === 1 ? "pouch" : "pouches"} · {placeLabel(c.place, c.precise)}</span>
+                      <span className="text-muted"> · {c.items} {c.items === 1 ? "jar" : "jars"} · {placeLabel(c.place, c.precise)}</span>
                     </span>
                     <span className="flex items-center gap-2 text-xs text-muted">
                       {c.checkout && <span className="chip bg-rose/20 px-2 text-[#8a2f45]">At checkout</span>}
