@@ -281,11 +281,12 @@ body [dir="rtl"] {
 }
 .plate-bowl {
   position: absolute; inset: 7%; transform-origin: 50% 78%;
-  transform: translate(var(--x, 0), var(--y, 0)) scale(var(--s, 1));
-  animation: bowl-in 0.5s cubic-bezier(.34,1.4,.5,1) both; animation-delay: var(--d, 0ms);
+  /* The size lives in `scale` (not in `transform`, which the entrance animation holds) so it can glide between sizes. */
+  scale: var(--s, 1); transition: scale 0.7s cubic-bezier(.45,0,.2,1);
+  animation: bowl-in 0.5s cubic-bezier(.34,1.4,.5,1) both;
 }
-@keyframes bowl-in { from { opacity: 0; transform: translate(var(--x, 0), calc(var(--y, 0) - 14%)) scale(calc(var(--s, 1) * 0.7)); } to { opacity: 1; transform: translate(var(--x, 0), var(--y, 0)) scale(var(--s, 1)); } }
-@media (prefers-reduced-motion: reduce) { .plate-bowl { animation: none; } }
+@keyframes bowl-in { from { opacity: 0; transform: translateY(-14%) scale(0.7); } }
+@media (prefers-reduced-motion: reduce) { .plate-bowl { animation: none; transition: none; } }
 .plate-shadow {
   position: absolute; left: 14%; right: 14%; bottom: 6.5%; height: 9%; border-radius: 50%;
   background: radial-gradient(closest-side, rgb(110 40 75 / 0.42), rgb(110 40 75 / 0.18) 60%, transparent);
