@@ -1,6 +1,6 @@
 -- Jars instead of pouches: the second option becomes Size with two weights (70 g, 145 g) instead of Pack (1, 3, 6 pouches).
 -- The "1 pouch" value becomes 70 g and "3 pouches" becomes 145 g; the 6-pack combinations are switched off (not deleted).
--- Prices are PLACEHOLDERS scaled from the old 160 g price; change them in the admin.
+-- Prices are PLACEHOLDERS (2 EGP per gram: 140 and 290); change them in the admin.
 
 do $$
 declare
@@ -15,10 +15,9 @@ begin
     select id into v6 from public.product_option_values where option_id = o.id and label_en = '6 pouches';
     if v70 is null or v145 is null then continue; end if;
 
-    -- Both new sizes are priced from the same flavor's old single-pouch price (310 EGP when it had none).
+    -- Placeholder price: 2 EGP per gram. Cost is scaled from the same flavor's old single-pouch (160 g) cost.
     update public.variants v set
-      price = round((case when coalesce(b.price, 0) > 0 then b.price else 310 end)
-                    * (case when v.value2_id = v70 then 70 else 145 end) / 160.0 / 5) * 5,
+      price = case when v.value2_id = v70 then 140 else 290 end,
       cost = case when b.cost is null then null
                   else round(b.cost * (case when v.value2_id = v70 then 70 else 145 end) / 160.0, 2) end,
       is_active = true

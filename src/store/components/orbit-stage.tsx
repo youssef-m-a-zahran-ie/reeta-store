@@ -37,6 +37,9 @@ const photoFor = (i: number) => {
   return list[nth % list.length];
 };
 
+/** How much more scrolling (px) the last nut may take after the first one has landed. */
+const LAG = 160;
+
 const clamp = (v: number) => Math.max(0, Math.min(1, v));
 const inOut = (k: number) => (k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2);
 
@@ -93,6 +96,15 @@ export function OrbitStage({ children }: { children: ReactNode }) {
       const introE = reduce ? 1 : 1 - Math.pow(1 - clamp((now - introStart - 200) / 1400), 3);
       const t = now / 1000;
 
+      // Scroll position at which a nut reaches its plate: once the plate is a little above the bottom of the screen.
+      const landAt = (plate: HTMLElement) => {
+        const r = plate.getBoundingClientRect();
+        return Math.max(220, r.top + sy + r.height / 2 - vh * 0.86);
+      };
+      // Plates further down (like a last row on its own) must not keep their nut flying over the other cards:
+      // every nut lands within a short scroll of the first one.
+      const latest = Math.min(...els.filter((n) => n.plate).map((n) => landAt(n.plate!))) + LAG;
+
       for (const n of els) {
         const pos = narrow ? n.m : n.d;
         const px = rtl ? 1 - pos[0] : pos[0];
@@ -110,8 +122,7 @@ export function OrbitStage({ children }: { children: ReactNode }) {
           const br = n.plate.getBoundingClientRect();
           const x1 = br.left - sr.left + br.width / 2;
           const y1 = br.top - sr.top + br.height * 0.5;
-          // Lands once its plate is a little above the bottom of the screen, so the plate is clear before you reach it.
-          const end = Math.max(220, br.top + sy + br.height / 2 - vh * 0.86);
+          const end = Math.min(landAt(n.plate), latest);
           p = clamp(sy / end);
           x = x0 + (x1 - x0) * (1 - Math.pow(1 - p, 2.2));
           y = y0 + (y1 - y0) * inOut(p);
