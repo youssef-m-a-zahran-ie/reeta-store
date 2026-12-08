@@ -892,6 +892,22 @@ export type Database = {
         }
         Relationships: []
       }
+      customer_counter: {
+        Row: {
+          id: number
+          last: number
+        }
+        ComputedFields: never
+        Insert: {
+          id?: number
+          last?: number
+        }
+        Update: {
+          id?: number
+          last?: number
+        }
+        Relationships: []
+      }
       customers: {
         Row: {
           created_at: string
@@ -899,6 +915,7 @@ export type Database = {
           id: string
           name: string | null
           notes: string | null
+          number: number | null
           phone: string
           refused_count: number
           updated_at: string
@@ -910,6 +927,7 @@ export type Database = {
           id?: string
           name?: string | null
           notes?: string | null
+          number?: number | null
           phone: string
           refused_count?: number
           updated_at?: string
@@ -920,6 +938,7 @@ export type Database = {
           id?: string
           name?: string | null
           notes?: string | null
+          number?: number | null
           phone?: string
           refused_count?: number
           updated_at?: string

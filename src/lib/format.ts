@@ -1,5 +1,8 @@
 const egpFmt = new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 });
 
+/** The customer's running code as shown in the admin: 000001. Longer numbers just grow. */
+export const customerCode = (n: number | null | undefined) => (n == null ? "–" : String(n).padStart(6, "0"));
+
 export function egp(n: number | null | undefined) {
   if (n === null || n === undefined) return "—";
   return `${egpFmt.format(n)} EGP`;

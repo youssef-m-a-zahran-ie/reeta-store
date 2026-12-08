@@ -6,6 +6,7 @@ const LOST = new Set(["cancelled", "refused"]);
 
 export type CustomerRow = {
   id: string;
+  number: number | null;
   name: string | null;
   phone: string;
   notes: string | null;
@@ -23,7 +24,7 @@ export type CustomerRow = {
 export async function loadCustomers(supabase: SupabaseClient<Database>): Promise<CustomerRow[]> {
   const { data } = await supabase
     .from("customers")
-    .select("id, name, phone, notes, flagged, refused_count, created_at, orders(total, status, created_at, utm_source, source)")
+    .select("id, number, name, phone, notes, flagged, refused_count, created_at, orders(total, status, created_at, utm_source, source)")
     .order("created_at", { ascending: false })
     .limit(5000);
   return (data ?? []).map((c) => {
@@ -32,6 +33,7 @@ export async function loadCustomers(supabase: SupabaseClient<Database>): Promise
     const first = [...(c.orders ?? [])].sort((a, b) => a.created_at.localeCompare(b.created_at))[0];
     return {
       id: c.id,
+      number: c.number,
       name: c.name,
       phone: c.phone,
       notes: c.notes,

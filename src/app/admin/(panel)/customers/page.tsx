@@ -3,7 +3,7 @@ import Link from "next/link";
 import { requireAdmin } from "@/lib/admin/guard";
 import { loadCustomers } from "@/lib/admin/customers";
 import { EmptyState, PageHeader, StatTile as Tile } from "@/components/admin/ui";
-import { dateOnly, egp } from "@/lib/format";
+import { customerCode, dateOnly, egp } from "@/lib/format";
 
 export const metadata: Metadata = { title: "Customers" };
 
@@ -29,7 +29,8 @@ export default async function CustomersPage({ searchParams }: PageProps<"/admin/
   if (q) {
     const digits = q.replace(/\D/g, "");
     const needle = q.toLowerCase();
-    rows = rows.filter((c) => (digits.length >= 4 && c.phone.includes(digits.slice(-9))) || (c.name ?? "").toLowerCase().includes(needle));
+    const code = /^#?d{1,7}$/.test(q) ? Number(digits) : null; // "000012", "12" or "#12"
+    rows = rows.filter((c) => c.number === code || (digits.length >= 4 && c.phone.includes(digits.slice(-9))) || (c.name ?? "").toLowerCase().includes(needle));
   }
   if (sort === "flagged") rows = rows.filter((c) => c.flagged || c.refused_count > 0);
   rows = [...rows].sort((a, b) =>
@@ -78,7 +79,7 @@ export default async function CustomersPage({ searchParams }: PageProps<"/admin/
           <input type="hidden" name="sort" value={sort} />
           <label className="field">
             <span className="sr-only">Search</span>
-            <input className="input" name="q" defaultValue={q} placeholder="Name or phone" />
+            <input className="input" name="q" defaultValue={q} placeholder="Name, phone or code" />
           </label>
           <button className="btn btn-secondary">Search</button>
         </form>
@@ -86,14 +87,14 @@ export default async function CustomersPage({ searchParams }: PageProps<"/admin/
 
       {!rows.length ? (
         <EmptyState title={q ? "No one matches" : "No customers yet"}>
-          {q ? "Try part of the name or the last digits of the phone." : "Customers appear here after their first order."}
+          {q ? "Try the code, part of the name or the last digits of the phone." : "Customers appear here after their first order."}
         </EmptyState>
       ) : (
         <div className="overflow-x-auto rounded-[22px] border border-line bg-white">
           <table className="w-full min-w-[760px] border-collapse text-[15px]">
             <thead>
               <tr className="bg-page text-sm">
-                {["Customer", "Orders", "Spent", "Last order", "Came from", ""].map((h, i) => (
+                {["Code", "Customer", "Orders", "Spent", "Last order", "Came from", ""].map((h, i) => (
                   <th key={i} className="px-4 py-3 text-start font-medium text-plum">
                     {h}
                   </th>
@@ -103,6 +104,7 @@ export default async function CustomersPage({ searchParams }: PageProps<"/admin/
             <tbody>
               {rows.map((c) => (
                 <tr key={c.id} className="border-t border-line hover:bg-page/60">
+                  <td className="num px-4 py-3 text-sm text-muted">{customerCode(c.number)}</td>
                   <td className="px-4 py-3">
                     <Link href={`/admin/customers/${c.id}`} className="grid">
                       <span className="font-medium text-plum hover:underline">{c.name ?? "No name"}</span>

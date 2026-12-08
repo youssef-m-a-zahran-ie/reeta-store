@@ -5,7 +5,7 @@ import { requireAdmin } from "@/lib/admin/guard";
 import { PageHeader, Section, StatTile as Tile } from "@/components/admin/ui";
 import { ActionForm, SubmitButton, Toggle } from "@/components/admin/form-bits";
 import { STATUS_META, type OrderStatus } from "@/lib/admin/orders";
-import { dateOnly, dateTime, egp } from "@/lib/format";
+import { customerCode, dateOnly, dateTime, egp } from "@/lib/format";
 import { saveCustomer } from "../actions";
 
 export const metadata: Metadata = { title: "Customer" };
@@ -39,7 +39,7 @@ export default async function CustomerPage({ params }: PageProps<"/admin/custome
   return (
     <>
       <PageHeader
-        eyebrow="Customers"
+        eyebrow={`Customer ${customerCode(c.number)}`}
         title={c.name ?? "Customer"}
         description={
           <span className="flex flex-wrap items-center gap-2">
